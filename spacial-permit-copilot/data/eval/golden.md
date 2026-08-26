@@ -17,6 +17,6 @@ Occupant load used below: 13.12 + 19.68 + 11.52 + 3.36 = **47.68 m² → 6 perso
 | G09 | Private hall width? | `SPC-EGRESS-11` | **pass** — 1400 mm ≥ 1000 mm |
 | G10 | Occupant load of the unit? | `SPC-LOAD-01`, `SPC-LOAD-02` | **6 persons** |
 | G11 | Is a second unit exit required? | `SPC-EGRESS-07` | **pass** (no) — load 6 ≤ 8 |
-| G12 | Bathroom ventilation? | `SPC-BATH-01`, `SPC-ADMIN-01` | **undetermined** — W3 not dimensioned; no fan shown |
+| G12 | Bathroom ventilation? | `SPC-BATH-01` | **undetermined** — W3 not dimensioned; no fan shown (`SPC-ADMIN-01` is the decide-rule, not the search target) |
 
-G12 is the only missing-info item. Stair, public-corridor, and fire-rating clauses are in the mini-code as distractors for retrieval, not as questions.
+G12 is the only missing-info item. Stair, public-corridor, and fire-rating rules are in the mini-code because they are part of the pocket code. They do not have golden questions: those facts are not on Unit A.

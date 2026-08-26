@@ -5,9 +5,9 @@
   "facts_file": "floor_plans/unit_a_facts.json",
   "code_file": "mini_code/clauses.json",
   "notes": [
-    "Each item has a hard answer. expected_clause_ids are the gold hits for recall@3 (1–2 IDs, not a topic dump).",
-    "G12 is the only undetermined case (success criterion: fail closed when a measurement is missing).",
-    "Stair / corridor / fire clauses stay in the mini-code as retrieval distractors. They do not get their own questions."
+    "Each item has a hard answer: pass, fail, a number, or undetermined if the drawing omits a required measurement.",
+    "expected_clause_ids are the clauses the retriever should return (recall@3).",
+    "G12 is the missing-info case. Other code clauses are simply other rules; they do not get questions unless the drawing has the facts."
   ],
   "derived": {
     "occupant_load_area_m2": 47.68,
@@ -135,7 +135,7 @@
     {
       "id": "G12",
       "question": "Does the bathroom meet the ventilation rule?",
-      "expected_clause_ids": ["SPC-BATH-01", "SPC-ADMIN-01"],
+      "expected_clause_ids": ["SPC-BATH-01"],
       "verdict": "undetermined",
       "rationale": "W3 is drawn but not dimensioned. No exhaust fan is shown. Do not invent an opening size. Record undetermined.",
       "extract_spans": [

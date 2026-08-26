@@ -1,3 +1,5 @@
-# Fine-tuned NER model outputs
-ner_model/
+chroma/
+__pycache__/
+*.pyc
+.venv/
 

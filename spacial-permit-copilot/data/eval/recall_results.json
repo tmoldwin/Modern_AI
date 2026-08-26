@@ -1,0 +1,321 @@
+{
+  "k": 3,
+  "mean_recall": 1.0,
+  "n_full": 12,
+  "n": 12,
+  "items": [
+    {
+      "id": "G01",
+      "question": "Does this unit's exit door meet the dwelling-unit exit clear-width rule?",
+      "verdict": "fail",
+      "gold": [
+        "SPC-EGRESS-02"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-EGRESS-02",
+          "title": "Dwelling-unit exit door clear width",
+          "score": 0.6583449244499207
+        },
+        {
+          "id": "SPC-EGRESS-08",
+          "title": "Unit exit door swing",
+          "score": 0.5802346467971802
+        },
+        {
+          "id": "SPC-EGRESS-10",
+          "title": "Exit-access headroom",
+          "score": 0.5326496958732605
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "question": "Does the bedroom emergency-escape window meet the net clear area rule?",
+      "verdict": "pass",
+      "gold": [
+        "SPC-WINDOW-02"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-WINDOW-02",
+          "title": "Emergency-escape net clear area",
+          "score": 0.6492938995361328
+        },
+        {
+          "id": "SPC-WINDOW-01",
+          "title": "Emergency escape required in sleeping rooms",
+          "score": 0.6067575812339783
+        },
+        {
+          "id": "SPC-WINDOW-03",
+          "title": "Emergency-escape minimum width and height",
+          "score": 0.5582881569862366
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "question": "Does the bedroom emergency-escape window meet the minimum clear width and height?",
+      "verdict": "pass",
+      "gold": [
+        "SPC-WINDOW-03"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-WINDOW-03",
+          "title": "Emergency-escape minimum width and height",
+          "score": 0.6359113454818726
+        },
+        {
+          "id": "SPC-WINDOW-04",
+          "title": "Emergency-escape sill height",
+          "score": 0.60862135887146
+        },
+        {
+          "id": "SPC-WINDOW-02",
+          "title": "Emergency-escape net clear area",
+          "score": 0.5907539129257202
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "question": "Does the living-room glazing meet the daylight rule?",
+      "verdict": "pass",
+      "gold": [
+        "SPC-WINDOW-06"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-WINDOW-06",
+          "title": "Daylight in living rooms",
+          "score": 0.7602436542510986
+        },
+        {
+          "id": "SPC-EGRESS-04",
+          "title": "Interior door to a habitable room",
+          "score": 0.3392975926399231
+        },
+        {
+          "id": "SPC-EGRESS-02",
+          "title": "Dwelling-unit exit door clear width",
+          "score": 0.3224884867668152
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "question": "Is an emergency escape opening required in the bedroom, and is one provided?",
+      "verdict": "pass",
+      "gold": [
+        "SPC-WINDOW-01"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-WINDOW-01",
+          "title": "Emergency escape required in sleeping rooms",
+          "score": 0.6480709314346313
+        },
+        {
+          "id": "SPC-WINDOW-07",
+          "title": "Exception: two remote unit exits",
+          "score": 0.6103967428207397
+        },
+        {
+          "id": "SPC-WINDOW-08",
+          "title": "Escape opening may be a door",
+          "score": 0.5849108695983887
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "question": "Does the door from the hall into the bedroom meet the habitable-room door width rule?",
+      "verdict": "pass",
+      "gold": [
+        "SPC-EGRESS-04"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-EGRESS-04",
+          "title": "Interior door to a habitable room",
+          "score": 0.6080203056335449
+        },
+        {
+          "id": "SPC-EGRESS-10",
+          "title": "Exit-access headroom",
+          "score": 0.45189493894577026
+        },
+        {
+          "id": "SPC-EGRESS-02",
+          "title": "Dwelling-unit exit door clear width",
+          "score": 0.4377838671207428
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "question": "Does the bathroom door meet the bathroom door width rule?",
+      "verdict": "pass",
+      "gold": [
+        "SPC-EGRESS-05"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-EGRESS-05",
+          "title": "Bathroom door clear width",
+          "score": 0.5378509163856506
+        },
+        {
+          "id": "SPC-EGRESS-02",
+          "title": "Dwelling-unit exit door clear width",
+          "score": 0.4763927161693573
+        },
+        {
+          "id": "SPC-EGRESS-10",
+          "title": "Exit-access headroom",
+          "score": 0.4628089964389801
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "question": "Does the hall-to-kitchen cased opening meet the exit-access opening width rule?",
+      "verdict": "pass",
+      "gold": [
+        "SPC-EGRESS-09"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-EGRESS-09",
+          "title": "Cased opening in the exit access",
+          "score": 0.585581362247467
+        },
+        {
+          "id": "SPC-EGRESS-10",
+          "title": "Exit-access headroom",
+          "score": 0.524296760559082
+        },
+        {
+          "id": "SPC-EGRESS-02",
+          "title": "Dwelling-unit exit door clear width",
+          "score": 0.46400508284568787
+        }
+      ]
+    },
+    {
+      "id": "G09",
+      "question": "Does the private hall meet the dwelling-unit hall width rule?",
+      "verdict": "pass",
+      "gold": [
+        "SPC-EGRESS-11"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-EGRESS-11",
+          "title": "Dwelling-unit hall width",
+          "score": 0.5886396169662476
+        },
+        {
+          "id": "SPC-EGRESS-04",
+          "title": "Interior door to a habitable room",
+          "score": 0.46849507093429565
+        },
+        {
+          "id": "SPC-EGRESS-03",
+          "title": "Public corridor width",
+          "score": 0.46539467573165894
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "question": "What is the occupant load of this dwelling unit?",
+      "verdict": "6 persons",
+      "gold": [
+        "SPC-LOAD-01",
+        "SPC-LOAD-02"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-LOAD-01",
+          "title": "Occupant load, dwelling unit",
+          "score": 0.5641798377037048
+        },
+        {
+          "id": "SPC-LOAD-02",
+          "title": "Floor area included in occupant load",
+          "score": 0.4284897744655609
+        },
+        {
+          "id": "SPC-ADMIN-02",
+          "title": "R-2 dwelling-unit occupancy",
+          "score": 0.33689674735069275
+        }
+      ]
+    },
+    {
+      "id": "G11",
+      "question": "Is a second unit exit required?",
+      "verdict": "pass",
+      "gold": [
+        "SPC-EGRESS-07"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-EGRESS-07",
+          "title": "Single unit exit permitted",
+          "score": 0.6043059825897217
+        },
+        {
+          "id": "SPC-WINDOW-07",
+          "title": "Exception: two remote unit exits",
+          "score": 0.5442483425140381
+        },
+        {
+          "id": "SPC-EGRESS-08",
+          "title": "Unit exit door swing",
+          "score": 0.4260963201522827
+        }
+      ]
+    },
+    {
+      "id": "G12",
+      "question": "Does the bathroom meet the ventilation rule?",
+      "verdict": "undetermined",
+      "gold": [
+        "SPC-BATH-01"
+      ],
+      "recall": 1.0,
+      "hits": [
+        {
+          "id": "SPC-BATH-01",
+          "title": "Bathroom ventilation required",
+          "score": 0.6492406129837036
+        },
+        {
+          "id": "SPC-BATH-02",
+          "title": "Bathroom window used for ventilation",
+          "score": 0.5631469488143921
+        },
+        {
+          "id": "SPC-BATH-03",
+          "title": "Bathroom mechanical exhaust",
+          "score": 0.5499374866485596
+        }
+      ]
+    }
+  ]
+}
