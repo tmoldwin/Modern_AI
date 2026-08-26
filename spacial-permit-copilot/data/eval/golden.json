@@ -1,0 +1,146 @@
+{
+  "eval_id": "spc-golden-v1",
+  "plan_id": "unit_a",
+  "plan_image": "floor_plans/unit_a_labeled.png",
+  "facts_file": "floor_plans/unit_a_facts.json",
+  "code_file": "mini_code/clauses.json",
+  "notes": [
+    "Each item has a hard answer. expected_clause_ids are the gold hits for recall@3 (1–2 IDs, not a topic dump).",
+    "G12 is the only undetermined case (success criterion: fail closed when a measurement is missing).",
+    "Stair / corridor / fire clauses stay in the mini-code as retrieval distractors. They do not get their own questions."
+  ],
+  "derived": {
+    "occupant_load_area_m2": 47.68,
+    "occupant_load_persons": 6,
+    "living_glazing_required_m2": 1.57,
+    "living_glazing_provided_m2": 2.16
+  },
+  "items": [
+    {
+      "id": "G01",
+      "question": "Does this unit's exit door meet the dwelling-unit exit clear-width rule?",
+      "expected_clause_ids": ["SPC-EGRESS-02"],
+      "verdict": "fail",
+      "rationale": "D1 clear width is 700 mm; SPC-EGRESS-02 requires 810 mm.",
+      "extract_spans": [
+        {"text": "700 mm", "label": "EGRESS_WIDTH", "entity_id": "D1"}
+      ]
+    },
+    {
+      "id": "G02",
+      "question": "Does the bedroom emergency-escape window meet the net clear area rule?",
+      "expected_clause_ids": ["SPC-WINDOW-02"],
+      "verdict": "pass",
+      "rationale": "W1 net clear opening is 0.63 m²; SPC-WINDOW-02 requires 0.50 m².",
+      "extract_spans": [
+        {"text": "0.63 m²", "label": "WINDOW", "entity_id": "W1"},
+        {"text": "bedroom", "label": "ROOM_TYPE", "entity_id": "bedroom"}
+      ]
+    },
+    {
+      "id": "G03",
+      "question": "Does the bedroom emergency-escape window meet the minimum clear width and height?",
+      "expected_clause_ids": ["SPC-WINDOW-03"],
+      "verdict": "pass",
+      "rationale": "W1 is 900 × 700 mm; minima are 500 mm wide and 600 mm high.",
+      "extract_spans": [
+        {"text": "900 × 700 mm", "label": "WINDOW", "entity_id": "W1"}
+      ]
+    },
+    {
+      "id": "G04",
+      "question": "Does the living-room glazing meet the daylight rule?",
+      "expected_clause_ids": ["SPC-WINDOW-06"],
+      "verdict": "pass",
+      "rationale": "Living floor area 19.68 m² → 8% = 1.57 m² required. W2 is 2.16 m².",
+      "extract_spans": [
+        {"text": "19.68 m²", "label": "OCCUPANCY_LOAD", "entity_id": "living"},
+        {"text": "1800 × 1200 mm", "label": "WINDOW", "entity_id": "W2"}
+      ]
+    },
+    {
+      "id": "G05",
+      "question": "Is an emergency escape opening required in the bedroom, and is one provided?",
+      "expected_clause_ids": ["SPC-WINDOW-01"],
+      "verdict": "pass",
+      "rationale": "R-2 sleeping room on storey 2 (below 4) requires an exterior EERO. W1 is that opening. WINDOW-07 does not apply: there is only one unit exit, to a corridor.",
+      "extract_spans": [
+        {"text": "bedroom", "label": "ROOM_TYPE", "entity_id": "bedroom"},
+        {"text": "storey 2", "label": "OCCUPANCY", "entity_id": "unit_a"}
+      ]
+    },
+    {
+      "id": "G06",
+      "question": "Does the door from the hall into the bedroom meet the habitable-room door width rule?",
+      "expected_clause_ids": ["SPC-EGRESS-04"],
+      "verdict": "pass",
+      "rationale": "D2 is 800 mm; SPC-EGRESS-04 requires 800 mm.",
+      "extract_spans": [
+        {"text": "800 mm", "label": "EGRESS_WIDTH", "entity_id": "D2"}
+      ]
+    },
+    {
+      "id": "G07",
+      "question": "Does the bathroom door meet the bathroom door width rule?",
+      "expected_clause_ids": ["SPC-EGRESS-05"],
+      "verdict": "pass",
+      "rationale": "D3 is 700 mm; SPC-EGRESS-05 requires 700 mm.",
+      "extract_spans": [
+        {"text": "700 mm", "label": "EGRESS_WIDTH", "entity_id": "D3"}
+      ]
+    },
+    {
+      "id": "G08",
+      "question": "Does the hall-to-kitchen cased opening meet the exit-access opening width rule?",
+      "expected_clause_ids": ["SPC-EGRESS-09"],
+      "verdict": "pass",
+      "rationale": "O1 is 900 mm; SPC-EGRESS-09 requires 800 mm.",
+      "extract_spans": [
+        {"text": "900 mm", "label": "EGRESS_WIDTH", "entity_id": "O1"}
+      ]
+    },
+    {
+      "id": "G09",
+      "question": "Does the private hall meet the dwelling-unit hall width rule?",
+      "expected_clause_ids": ["SPC-EGRESS-11"],
+      "verdict": "pass",
+      "rationale": "Hall is 1.40 m (1400 mm); SPC-EGRESS-11 requires 1000 mm.",
+      "extract_spans": [
+        {"text": "1.40 m", "label": "EGRESS_WIDTH", "entity_id": "hall"}
+      ]
+    },
+    {
+      "id": "G10",
+      "question": "What is the occupant load of this dwelling unit?",
+      "expected_clause_ids": ["SPC-LOAD-01", "SPC-LOAD-02"],
+      "verdict": "6 persons",
+      "rationale": "Area = bedroom 13.12 + living 19.68 + kitchen 11.52 + hall 3.36 = 47.68 m² (bathroom excluded). 47.68 / 9 = 5.30 → round up to 6. Minimum 2 does not bind.",
+      "extract_spans": [
+        {"text": "13.12 m²", "label": "OCCUPANCY_LOAD", "entity_id": "bedroom"},
+        {"text": "19.68 m²", "label": "OCCUPANCY_LOAD", "entity_id": "living"},
+        {"text": "11.52 m²", "label": "OCCUPANCY_LOAD", "entity_id": "kitchen"},
+        {"text": "3.36 m²", "label": "OCCUPANCY_LOAD", "entity_id": "hall"}
+      ]
+    },
+    {
+      "id": "G11",
+      "question": "Is a second unit exit required?",
+      "expected_clause_ids": ["SPC-EGRESS-07"],
+      "verdict": "pass",
+      "rationale": "Occupant load is 6, which is not more than 8, so a single unit exit is permitted. This question is not about D1 width.",
+      "extract_spans": [
+        {"text": "6 persons", "label": "OCCUPANCY_LOAD", "entity_id": "unit_a"}
+      ]
+    },
+    {
+      "id": "G12",
+      "question": "Does the bathroom meet the ventilation rule?",
+      "expected_clause_ids": ["SPC-BATH-01", "SPC-ADMIN-01"],
+      "verdict": "undetermined",
+      "rationale": "W3 is drawn but not dimensioned. No exhaust fan is shown. Do not invent an opening size. Record undetermined.",
+      "extract_spans": [
+        {"text": "SIZE NOT NOTED", "label": "WINDOW", "entity_id": "W3"}
+      ]
+    }
+  ]
+}

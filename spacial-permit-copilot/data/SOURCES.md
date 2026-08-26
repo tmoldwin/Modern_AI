@@ -27,8 +27,12 @@ Reference material only. Do **not** index `references/` in RAG. The mini-code we
 | `mini_code/clauses.json` | Written by us. IBC/OSHA-flavored numbers, original wording. | Original synthetic. Not a real code. |
 | `mini_code/clauses.md` | Same corpus, markdown for reading and RAG chunking | Original synthetic. |
 
-Index this file in RAG. Do **not** index `references/`.
+Index `mini_code/` in RAG. Do **not** index `references/`.
 
-## Not here yet
+## Golden set
 
-- `eval/` — golden questions we write
+| File | Source |
+| --- | --- |
+| `eval/golden.json` | Written by us. 12 items, Unit A, hard answers. |
+| `eval/golden.md` | Same set, table form. |
+
