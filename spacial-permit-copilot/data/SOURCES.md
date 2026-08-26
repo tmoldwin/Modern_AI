@@ -20,7 +20,15 @@ Reference material only. Do **not** index `references/` in RAG. The mini-code we
 | `references/nyc_bb_2023-009.pdf` | [NYC Buildings Bulletin 2023-009](https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2023-009.pdf) | Sleeping-room emergency openings. |
 | `references/nyc_fdny_chapter10_means_of_egress.pdf` | [NYC FDNY Ch. 10](https://www.nyc.gov/assets/fdny/downloads/pdf/about/Chapter-10.pdf) | Means of egress maintenance. |
 
+## Mini-code (RAG corpus)
+
+| File | Source | License |
+| --- | --- | --- |
+| `mini_code/clauses.json` | Written by us. IBC/OSHA-flavored numbers, original wording. | Original synthetic. Not a real code. |
+| `mini_code/clauses.md` | Same corpus, markdown for reading and RAG chunking | Original synthetic. |
+
+Index this file in RAG. Do **not** index `references/`.
+
 ## Not here yet
 
-- `mini_code/` — synthetic clauses we write
 - `eval/` — golden questions we write

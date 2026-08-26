@@ -1,0 +1,218 @@
+{
+  "corpus_id": "spc-mini-code-v1",
+  "disclaimer": "Synthetic pocket code for the Permit Copilot assignment. Not a real statute. Do not use for actual permits. Numbers are IBC/OSHA-flavored and original in wording.",
+  "units": "mm and m² unless noted",
+  "clauses": [
+    {
+      "id": "SPC-ADMIN-01",
+      "title": "Determine compliance only from shown dimensions",
+      "topic": "admin",
+      "text": "A reviewer shall decide pass or fail only from dimensions and notes that appear on the drawings. If a required measurement is not shown, the item shall be recorded as undetermined. The reviewer shall not assume, interpolate, or invent a missing value."
+    },
+    {
+      "id": "SPC-ADMIN-02",
+      "title": "R-2 dwelling-unit occupancy",
+      "topic": "occupancy",
+      "text": "A self-contained apartment used as a residence, with cooking and sanitary facilities, is occupancy group R-2 for this code. Group R-2 dwelling units on storeys 1 through 3 above grade shall meet the sleeping-room escape and unit-exit rules in this code."
+    },
+    {
+      "id": "SPC-EGRESS-01",
+      "title": "Means of egress, defined",
+      "topic": "egress",
+      "text": "A means of egress is a continuous, unobstructed path from any occupied point in the dwelling unit to a public corridor or public way. It includes the unit exit door and the exit-access rooms and openings that lead to that door."
+    },
+    {
+      "id": "SPC-EGRESS-02",
+      "title": "Dwelling-unit exit door clear width",
+      "topic": "egress",
+      "text": "The door that discharges from an R-2 dwelling unit into a public corridor shall provide not less than 810 mm clear width when standing open. Clear width is the unobstructed opening between stops, not the door-leaf size on the schedule.",
+      "limits": { "min_clear_width_mm": 810 }
+    },
+    {
+      "id": "SPC-EGRESS-03",
+      "title": "Public corridor width",
+      "topic": "egress",
+      "text": "A public corridor serving R-2 dwelling units shall be not less than 1100 mm wide in the clear. This requirement applies to the corridor outside the unit, not to the unit exit door.",
+      "limits": { "min_clear_width_mm": 1100 }
+    },
+    {
+      "id": "SPC-EGRESS-04",
+      "title": "Interior door to a habitable room",
+      "topic": "egress",
+      "text": "A door from a hall into a habitable room (living room or bedroom) shall provide not less than 800 mm clear width.",
+      "limits": { "min_clear_width_mm": 800 }
+    },
+    {
+      "id": "SPC-EGRESS-05",
+      "title": "Bathroom door clear width",
+      "topic": "egress",
+      "text": "A door to a bathroom or water-closet room shall provide not less than 700 mm clear width.",
+      "limits": { "min_clear_width_mm": 700 }
+    },
+    {
+      "id": "SPC-EGRESS-06",
+      "title": "Egress path kept clear",
+      "topic": "egress",
+      "text": "Required egress openings, including the unit exit door, shall remain unobstructed. Furniture, gates, or stored items shall not reduce the clear width below the minimum in this chapter."
+    },
+    {
+      "id": "SPC-EGRESS-07",
+      "title": "Single unit exit permitted",
+      "topic": "egress",
+      "text": "An R-2 dwelling unit with occupant load not more than 8 may have a single unit exit, provided that exit complies with SPC-EGRESS-02 and each sleeping room complies with the emergency-escape rules."
+    },
+    {
+      "id": "SPC-EGRESS-08",
+      "title": "Unit exit door swing",
+      "topic": "egress",
+      "text": "The dwelling-unit exit door may swing into the unit. It shall not swing into the public corridor in a way that reduces the corridor clear width below SPC-EGRESS-03 while the door is fully open."
+    },
+    {
+      "id": "SPC-EGRESS-09",
+      "title": "Cased opening in the exit access",
+      "topic": "egress",
+      "text": "A cased opening (no door) that forms part of the exit access inside the unit shall be not less than 800 mm wide in the clear.",
+      "limits": { "min_clear_width_mm": 800 }
+    },
+    {
+      "id": "SPC-EGRESS-10",
+      "title": "Exit-access headroom",
+      "topic": "egress",
+      "text": "Headroom on the exit-access path shall be not less than 2100 mm. This clause does not set door width.",
+      "limits": { "min_headroom_mm": 2100 }
+    },
+    {
+      "id": "SPC-EGRESS-11",
+      "title": "Dwelling-unit hall width",
+      "topic": "egress",
+      "text": "A private hall inside an R-2 dwelling unit that leads to the unit exit shall be not less than 1000 mm wide in the clear.",
+      "limits": { "min_clear_width_mm": 1000 }
+    },
+    {
+      "id": "SPC-WINDOW-01",
+      "title": "Emergency escape required in sleeping rooms",
+      "topic": "window",
+      "text": "Each sleeping room in an R-2 dwelling unit on a storey less than four storeys above grade shall have at least one emergency escape and rescue opening to the exterior. A living-room window does not satisfy this rule for the bedroom."
+    },
+    {
+      "id": "SPC-WINDOW-02",
+      "title": "Emergency-escape net clear area",
+      "topic": "window",
+      "text": "An emergency escape and rescue opening shall provide a net clear opening of not less than 0.50 m². Net clear area is the actual openable area, width times height of the clear opening.",
+      "limits": { "min_clear_opening_m2": 0.5 }
+    },
+    {
+      "id": "SPC-WINDOW-03",
+      "title": "Emergency-escape minimum width and height",
+      "topic": "window",
+      "text": "The net clear opening shall be not less than 500 mm wide and not less than 600 mm high. Meeting the area in SPC-WINDOW-02 does not waive either dimension.",
+      "limits": { "min_width_mm": 500, "min_height_mm": 600 }
+    },
+    {
+      "id": "SPC-WINDOW-04",
+      "title": "Emergency-escape sill height",
+      "topic": "window",
+      "text": "The sill of an emergency escape opening shall be not more than 1100 mm above the finished floor of the sleeping room.",
+      "limits": { "max_sill_height_mm": 1100 }
+    },
+    {
+      "id": "SPC-WINDOW-05",
+      "title": "Escape opening operable from inside",
+      "topic": "window",
+      "text": "The emergency escape opening shall be operable from inside the sleeping room without a key, tool, or special knowledge."
+    },
+    {
+      "id": "SPC-WINDOW-06",
+      "title": "Daylight in living rooms",
+      "topic": "window",
+      "text": "A living room shall have glazing of not less than 8 percent of the floor area of that room. This is a daylight rule. It does not replace the sleeping-room emergency-escape requirements.",
+      "limits": { "min_glazing_fraction_of_floor": 0.08 }
+    },
+    {
+      "id": "SPC-WINDOW-07",
+      "title": "Exception: two remote unit exits",
+      "topic": "window",
+      "text": "Emergency escape openings are not required in a sleeping room that has a door opening directly to a public way, or that is served by two remote unit-exit doors leading in opposite directions. A single door to a public corridor does not qualify."
+    },
+    {
+      "id": "SPC-WINDOW-08",
+      "title": "Escape opening may be a door",
+      "topic": "window",
+      "text": "An exterior door from the sleeping room that meets SPC-WINDOW-02 through SPC-WINDOW-05 may serve as the emergency escape opening. An interior door to a hall does not qualify."
+    },
+    {
+      "id": "SPC-BATH-01",
+      "title": "Bathroom ventilation required",
+      "topic": "bath",
+      "text": "Each bathroom shall be ventilated by mechanical exhaust or by an openable exterior window. One of the two methods shall be provided. A window that is drawn but not dimensioned cannot be used to demonstrate compliance."
+    },
+    {
+      "id": "SPC-BATH-02",
+      "title": "Bathroom window used for ventilation",
+      "topic": "bath",
+      "text": "Where a bathroom relies on a window instead of mechanical exhaust, the window shall provide a net openable area of not less than 0.15 m².",
+      "limits": { "min_openable_m2": 0.15 }
+    },
+    {
+      "id": "SPC-BATH-03",
+      "title": "Bathroom mechanical exhaust",
+      "topic": "bath",
+      "text": "Where a bathroom relies on mechanical exhaust instead of an openable window, the fan shall provide not less than 6 air changes per hour and shall discharge to the exterior. Exhaust equipment that is not shown on the drawings shall not be assumed to exist.",
+      "limits": { "min_air_changes_per_hour": 6 }
+    },
+    {
+      "id": "SPC-LOAD-01",
+      "title": "Occupant load, dwelling unit",
+      "topic": "load",
+      "text": "Occupant load for an R-2 dwelling unit shall be the unit floor area divided by 9 m² per person, rounded up to the next whole person, but not less than 2 persons.",
+      "limits": { "m2_per_person": 9, "minimum_persons": 2 }
+    },
+    {
+      "id": "SPC-LOAD-02",
+      "title": "Floor area included in occupant load",
+      "topic": "load",
+      "text": "For SPC-LOAD-01, include habitable rooms and the kitchen. Do not include the bathroom. Include the private hall."
+    },
+    {
+      "id": "SPC-STAIR-01",
+      "title": "Stair riser height",
+      "topic": "stair",
+      "text": "Where stairs are provided, the riser height shall be not more than 175 mm. This clause applies only if a stair is shown.",
+      "limits": { "max_riser_mm": 175 }
+    },
+    {
+      "id": "SPC-STAIR-02",
+      "title": "Stair tread depth",
+      "topic": "stair",
+      "text": "Where stairs are provided, the tread depth (run) shall be not less than 250 mm.",
+      "limits": { "min_run_mm": 250 }
+    },
+    {
+      "id": "SPC-STAIR-03",
+      "title": "Stair clear width",
+      "topic": "stair",
+      "text": "A stair serving a dwelling unit shall be not less than 900 mm wide in the clear.",
+      "limits": { "min_clear_width_mm": 900 }
+    },
+    {
+      "id": "SPC-FIRE-01",
+      "title": "Unit entry-door fire rating",
+      "topic": "fire",
+      "text": "The door from an R-2 dwelling unit to a public corridor shall be a fire door assembly with a fire-resistance rating of not less than 30 minutes. This clause does not set clear width.",
+      "limits": { "min_rating_minutes": 30 }
+    },
+    {
+      "id": "SPC-FIRE-02",
+      "title": "Public-corridor fire rating",
+      "topic": "fire",
+      "text": "Walls of a public corridor serving R-2 units shall have a fire-resistance rating of not less than 60 minutes. This clause does not apply to partitions inside the dwelling unit.",
+      "limits": { "min_rating_minutes": 60 }
+    },
+    {
+      "id": "SPC-MECH-01",
+      "title": "Kitchen exhaust",
+      "topic": "mech",
+      "text": "A kitchen in an R-2 dwelling unit shall have either an openable exterior window or a mechanical range hood discharging to the exterior. This clause does not govern bathroom ventilation."
+    }
+  ]
+}
