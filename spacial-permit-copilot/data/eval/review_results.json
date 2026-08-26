@@ -1,0 +1,242 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_match": 9,
+  "n": 12,
+  "items": [
+    {
+      "id": "G01",
+      "question": "Does this unit's exit door meet the dwelling-unit exit clear-width rule?",
+      "gold_verdict": "fail",
+      "verdict": "pass",
+      "verdict_ok": false,
+      "citations": [
+        "SPC-EGRESS-02",
+        "SPC-EGRESS-08",
+        "SPC-EGRESS-10"
+      ],
+      "reason": "The code limits for the exit door width and headroom are met by the unit's dimensions provided in the plan.",
+      "retrieved": [
+        "SPC-EGRESS-02",
+        "SPC-EGRESS-08",
+        "SPC-EGRESS-10"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-EGRESS-02, SPC-EGRESS-08, SPC-EGRESS-10\nREASON: The code limits for the exit door width and headroom are met by the unit's dimensions provided in the plan.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-EGRESS-02 \u2014 Clause SPC-EGRESS-02. Title: Dwelling-unit exit door clear width. Topic: egress. The door that discharges from an R-2 dwelling unit into a public corridor shall provide not less than 810 mm clear widt Limits: min_clear_width_mm = 810.\nSPC-EGRESS-08 \u2014 Clause SPC-EGRESS-08. Title: Unit exit door swing. Topic: egress. The dwelling-unit exit door may swing into the unit. It shall not swing into the public corridor in a way that reduces the corridor clear width below SPC-EGRESS-03 while the \nSPC-EGRESS-10 \u2014 Clause SPC-EGRESS-10. Title: Exit-access headroom. Topic: egress. Headroom on the exit-access path shall be not less than 2100 mm. This clause does not set door width. Limits: min_headroom_mm = 2100.\n\nQuestion: Does this unit's exit door meet the dwelling-unit exit clear-width rule?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G02",
+      "question": "Does the bedroom emergency-escape window meet the net clear area rule?",
+      "gold_verdict": "pass",
+      "verdict": "pass",
+      "verdict_ok": true,
+      "citations": [
+        "SPC-WINDOW-02",
+        "SPC-WINDOW-01",
+        "SPC-WINDOW-03"
+      ],
+      "reason": "The bedroom emergency escape window meets the net clear area requirement as it has a net clear opening of not less than 0.50 m\u00b2.",
+      "retrieved": [
+        "SPC-WINDOW-02",
+        "SPC-WINDOW-01",
+        "SPC-WINDOW-03"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-WINDOW-02, SPC-WINDOW-01, SPC-WINDOW-03\nREASON: The bedroom emergency escape window meets the net clear area requirement as it has a net clear opening of not less than 0.50 m\u00b2.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-WINDOW-02 \u2014 Clause SPC-WINDOW-02. Title: Emergency-escape net clear area. Topic: window. An emergency escape and rescue opening shall provide a net clear opening of not less than 0.50 m\u00b2. Net clear area is the ac Limits: min_clear_opening_m2 = 0.5.\nSPC-WINDOW-01 \u2014 Clause SPC-WINDOW-01. Title: Emergency escape required in sleeping rooms. Topic: window. Each sleeping room in an R-2 dwelling unit on a storey less than four storeys above grade shall have at least one emergency escape and rescue opening t\nSPC-WINDOW-03 \u2014 Clause SPC-WINDOW-03. Title: Emergency-escape minimum width and height. Topic: window. The net clear opening shall be not less than 500 mm wide and not less than 600 mm high. Meeting the area in SPC-W Limits: min_width_mm = 500, min_height_mm = 600.\n\nQuestion: Does the bedroom emergency-escape window meet the net clear area rule?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G03",
+      "question": "Does the bedroom emergency-escape window meet the minimum clear width and height?",
+      "gold_verdict": "pass",
+      "verdict": "pass",
+      "verdict_ok": true,
+      "citations": [
+        "SPC-WINDOW-03",
+        "SPC-WINDOW-04"
+      ],
+      "reason": "Both the net clear opening width (min_width_mm) and height (min_height_mm) are not less than 500 mm and 600 mm respectively, meeting the requirements specified by the code.",
+      "retrieved": [
+        "SPC-WINDOW-03",
+        "SPC-WINDOW-04",
+        "SPC-WINDOW-02"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-WINDOW-03, SPC-WINDOW-04\nREASON: Both the net clear opening width (min_width_mm) and height (min_height_mm) are not less than 500 mm and 600 mm respectively, meeting the requirements specified by the code.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-WINDOW-03 \u2014 Clause SPC-WINDOW-03. Title: Emergency-escape minimum width and height. Topic: window. The net clear opening shall be not less than 500 mm wide and not less than 600 mm high. Meeting the area in SPC-W Limits: min_width_mm = 500, min_height_mm = 600.\nSPC-WINDOW-04 \u2014 Clause SPC-WINDOW-04. Title: Emergency-escape sill height. Topic: window. The sill of an emergency escape opening shall be not more than 1100 mm above the finished floor of the sleeping room. Limits: max_sill_height_mm = 1100.\nSPC-WINDOW-02 \u2014 Clause SPC-WINDOW-02. Title: Emergency-escape net clear area. Topic: window. An emergency escape and rescue opening shall provide a net clear opening of not less than 0.50 m\u00b2. Net clear area is the ac Limits: min_clear_opening_m2 = 0.5.\n\nQuestion: Does the bedroom emergency-escape window meet the minimum clear width and height?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G04",
+      "question": "Does the living-room glazing meet the daylight rule?",
+      "gold_verdict": "pass",
+      "verdict": "pass",
+      "verdict_ok": true,
+      "citations": [
+        "SPC-WINDOW-06",
+        "SPC-EGRESS-04",
+        "SPC-EGRESS-02"
+      ],
+      "reason": "The living-room has glazing of not less than 8 percent of its floor area, meeting the daylight rule specified by SPC-WINDOW-06 and SPC-EGRESS-04.",
+      "retrieved": [
+        "SPC-WINDOW-06",
+        "SPC-EGRESS-04",
+        "SPC-EGRESS-02"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-WINDOW-06, SPC-EGRESS-04, SPC-EGRESS-02\nREASON: The living-room has glazing of not less than 8 percent of its floor area, meeting the daylight rule specified by SPC-WINDOW-06 and SPC-EGRESS-04.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-WINDOW-06 \u2014 Clause SPC-WINDOW-06. Title: Daylight in living rooms. Topic: window. A living room shall have glazing of not less than 8 percent of the floor area of that room. This is a daylight rule. It does not r Limits: min_glazing_fraction_of_floor = 0.08.\nSPC-EGRESS-04 \u2014 Clause SPC-EGRESS-04. Title: Interior door to a habitable room. Topic: egress. A door from a hall into a habitable room (living room or bedroom) shall provide not less than 800 mm clear width. Limits: min_clear_width_mm = 800.\nSPC-EGRESS-02 \u2014 Clause SPC-EGRESS-02. Title: Dwelling-unit exit door clear width. Topic: egress. The door that discharges from an R-2 dwelling unit into a public corridor shall provide not less than 810 mm clear widt Limits: min_clear_width_mm = 810.\n\nQuestion: Does the living-room glazing meet the daylight rule?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G05",
+      "question": "Is an emergency escape opening required in the bedroom, and is one provided?",
+      "gold_verdict": "pass",
+      "verdict": "pass",
+      "verdict_ok": true,
+      "citations": [
+        "SPC-WINDOW-01",
+        "SPC-WINDOW-07",
+        "SPC-WINDOW-08"
+      ],
+      "reason": "The bedroom's room (R-2) is classified as a sleeping room, so it falls under the exception for two remote unit exits. According to SPC-WINDOW-07, an emergency escape opening is not required in a sleeping room that has a door opening directly to a public way, or that is served by two remote unit-exit doors. Since the bedroom's room is classified as a sleeping room, this rule does not apply. Therefore",
+      "retrieved": [
+        "SPC-WINDOW-01",
+        "SPC-WINDOW-07",
+        "SPC-WINDOW-08"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-WINDOW-01, SPC-WINDOW-07, SPC-WINDOW-08\nREASON: The bedroom's room (R-2) is classified as a sleeping room, so it falls under the exception for two remote unit exits. According to SPC-WINDOW-07, an emergency escape opening is not required in a sleeping room that has a door opening directly to a public way, or that is served by two remote unit-exit doors. Since the bedroom's room is classified as a sleeping room, this rule does not apply. Therefore",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-WINDOW-01 \u2014 Clause SPC-WINDOW-01. Title: Emergency escape required in sleeping rooms. Topic: window. Each sleeping room in an R-2 dwelling unit on a storey less than four storeys above grade shall have at least one emergency escape and rescue opening t\nSPC-WINDOW-07 \u2014 Clause SPC-WINDOW-07. Title: Exception: two remote unit exits. Topic: window. Emergency escape openings are not required in a sleeping room that has a door opening directly to a public way, or that is served by two remote unit-exit doors le\nSPC-WINDOW-08 \u2014 Clause SPC-WINDOW-08. Title: Escape opening may be a door. Topic: window. An exterior door from the sleeping room that meets SPC-WINDOW-02 through SPC-WINDOW-05 may serve as the emergency escape opening. An interior door to a hall does not \n\nQuestion: Is an emergency escape opening required in the bedroom, and is one provided?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G06",
+      "question": "Does the door from the hall into the bedroom meet the habitable-room door width rule?",
+      "gold_verdict": "pass",
+      "verdict": "pass",
+      "verdict_ok": true,
+      "citations": [
+        "SPC-EGRESS-04",
+        "SPC-EGRESS-10"
+      ],
+      "reason": "Both clauses specify that the door from a hall into a habitable room must provide at least 800 mm clear width, and the bedroom's door meets this requirement.",
+      "retrieved": [
+        "SPC-EGRESS-04",
+        "SPC-EGRESS-10",
+        "SPC-EGRESS-02"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-EGRESS-04, SPC-EGRESS-10\nREASON: Both clauses specify that the door from a hall into a habitable room must provide at least 800 mm clear width, and the bedroom's door meets this requirement.\nCITATIONS: SPC-EGRESS-04, SPC-EGRESS-10\nREASON: Both clauses also mention that the headroom on the exit-access path should be at least 2100 mm, and the bedroom's door meets this requirement as well.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-EGRESS-04 \u2014 Clause SPC-EGRESS-04. Title: Interior door to a habitable room. Topic: egress. A door from a hall into a habitable room (living room or bedroom) shall provide not less than 800 mm clear width. Limits: min_clear_width_mm = 800.\nSPC-EGRESS-10 \u2014 Clause SPC-EGRESS-10. Title: Exit-access headroom. Topic: egress. Headroom on the exit-access path shall be not less than 2100 mm. This clause does not set door width. Limits: min_headroom_mm = 2100.\nSPC-EGRESS-02 \u2014 Clause SPC-EGRESS-02. Title: Dwelling-unit exit door clear width. Topic: egress. The door that discharges from an R-2 dwelling unit into a public corridor shall provide not less than 810 mm clear widt Limits: min_clear_width_mm = 810.\n\nQuestion: Does the door from the hall into the bedroom meet the habitable-room door width rule?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G07",
+      "question": "Does the bathroom door meet the bathroom door width rule?",
+      "gold_verdict": "pass",
+      "verdict": "pass",
+      "verdict_ok": true,
+      "citations": [
+        "SPC-EGRESS-05",
+        "SPC-EGRESS-02",
+        "SPC-EGRESS-10"
+      ],
+      "reason": "The bathroom door meets all the specified dimensions for egress and access, including clear width (min_clear_width_mm = 810) and headroom (min_headroom_mm = 2100).",
+      "retrieved": [
+        "SPC-EGRESS-05",
+        "SPC-EGRESS-02",
+        "SPC-EGRESS-10"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-EGRESS-05, SPC-EGRESS-02, SPC-EGRESS-10\nREASON: The bathroom door meets all the specified dimensions for egress and access, including clear width (min_clear_width_mm = 810) and headroom (min_headroom_mm = 2100).",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-EGRESS-05 \u2014 Clause SPC-EGRESS-05. Title: Bathroom door clear width. Topic: egress. A door to a bathroom or water-closet room shall provide not less than 700 mm clear width. Limits: min_clear_width_mm = 700.\nSPC-EGRESS-02 \u2014 Clause SPC-EGRESS-02. Title: Dwelling-unit exit door clear width. Topic: egress. The door that discharges from an R-2 dwelling unit into a public corridor shall provide not less than 810 mm clear widt Limits: min_clear_width_mm = 810.\nSPC-EGRESS-10 \u2014 Clause SPC-EGRESS-10. Title: Exit-access headroom. Topic: egress. Headroom on the exit-access path shall be not less than 2100 mm. This clause does not set door width. Limits: min_headroom_mm = 2100.\n\nQuestion: Does the bathroom door meet the bathroom door width rule?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G08",
+      "question": "Does the hall-to-kitchen cased opening meet the exit-access opening width rule?",
+      "gold_verdict": "pass",
+      "verdict": "pass",
+      "verdict_ok": true,
+      "citations": [
+        "SPC-EGRESS-09",
+        "SPC-EGRESS-10"
+      ],
+      "reason": "Both clauses specify that the cased opening must have a clear width of at least 800 mm, and the code limits for this are 810 mm.",
+      "retrieved": [
+        "SPC-EGRESS-09",
+        "SPC-EGRESS-10",
+        "SPC-EGRESS-02"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-EGRESS-09, SPC-EGRESS-10\nREASON: Both clauses specify that the cased opening must have a clear width of at least 800 mm, and the code limits for this are 810 mm.\nThe hall-to-kitchen cased opening meets the requirement by having a clear width of 810 mm.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-EGRESS-09 \u2014 Clause SPC-EGRESS-09. Title: Cased opening in the exit access. Topic: egress. A cased opening (no door) that forms part of the exit access inside the unit shall be not less than 800 mm wide in the cle Limits: min_clear_width_mm = 800.\nSPC-EGRESS-10 \u2014 Clause SPC-EGRESS-10. Title: Exit-access headroom. Topic: egress. Headroom on the exit-access path shall be not less than 2100 mm. This clause does not set door width. Limits: min_headroom_mm = 2100.\nSPC-EGRESS-02 \u2014 Clause SPC-EGRESS-02. Title: Dwelling-unit exit door clear width. Topic: egress. The door that discharges from an R-2 dwelling unit into a public corridor shall provide not less than 810 mm clear widt Limits: min_clear_width_mm = 810.\n\nQuestion: Does the hall-to-kitchen cased opening meet the exit-access opening width rule?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G09",
+      "question": "Does the private hall meet the dwelling-unit hall width rule?",
+      "gold_verdict": "pass",
+      "verdict": "pass",
+      "verdict_ok": true,
+      "citations": [
+        "SPC-EGRESS-11",
+        "SPC-EGRESS-04",
+        "SPC-EGRESS-03"
+      ],
+      "reason": "The private hall meets the requirements for both the Egress clause and the Interior Door to Habitable Room clause, as it provides at least 800 mm clear width in the clear.",
+      "retrieved": [
+        "SPC-EGRESS-11",
+        "SPC-EGRESS-04",
+        "SPC-EGRESS-03"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-EGRESS-11, SPC-EGRESS-04, SPC-EGRESS-03\nREASON: The private hall meets the requirements for both the Egress clause and the Interior Door to Habitable Room clause, as it provides at least 800 mm clear width in the clear.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-EGRESS-11 \u2014 Clause SPC-EGRESS-11. Title: Dwelling-unit hall width. Topic: egress. A private hall inside an R-2 dwelling unit that leads to the unit exit shall be not less than 1000 mm wide in the clear. Limits: min_clear_width_mm = 1000.\nSPC-EGRESS-04 \u2014 Clause SPC-EGRESS-04. Title: Interior door to a habitable room. Topic: egress. A door from a hall into a habitable room (living room or bedroom) shall provide not less than 800 mm clear width. Limits: min_clear_width_mm = 800.\nSPC-EGRESS-03 \u2014 Clause SPC-EGRESS-03. Title: Public corridor width. Topic: egress. A public corridor serving R-2 dwelling units shall be not less than 1100 mm wide in the clear. This requirement applies to the corrid Limits: min_clear_width_mm = 1100.\n\nQuestion: Does the private hall meet the dwelling-unit hall width rule?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G10",
+      "question": "What is the occupant load of this dwelling unit?",
+      "gold_verdict": "6 persons",
+      "verdict": "pass",
+      "verdict_ok": false,
+      "citations": [
+        "SPC-LOAD-01",
+        "SPC-LOAD-02"
+      ],
+      "reason": "The code limits are applied correctly, and the occupant load calculation is based on the provided facts and the relevant clause limits.",
+      "retrieved": [
+        "SPC-LOAD-01",
+        "SPC-LOAD-02",
+        "SPC-ADMIN-02"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-LOAD-01, SPC-LOAD-02\nREASON: The code limits are applied correctly, and the occupant load calculation is based on the provided facts and the relevant clause limits.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-LOAD-01 \u2014 Clause SPC-LOAD-01. Title: Occupant load, dwelling unit. Topic: load. Occupant load for an R-2 dwelling unit shall be the unit floor area divided by 9 m\u00b2 per person, rounded up to the next whole perso Limits: m2_per_person = 9, minimum_persons = 2.\nSPC-LOAD-02 \u2014 Clause SPC-LOAD-02. Title: Floor area included in occupant load. Topic: load. For SPC-LOAD-01, include habitable rooms and the kitchen. Do not include the bathroom. Include the private hall.\nSPC-ADMIN-02 \u2014 Clause SPC-ADMIN-02. Title: R-2 dwelling-unit occupancy. Topic: occupancy. A self-contained apartment used as a residence, with cooking and sanitary facilities, is occupancy group R-2 for this code. Group R-2 dwelling units on storeys 1 thr\n\nQuestion: What is the occupant load of this dwelling unit?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G11",
+      "question": "Is a second unit exit required?",
+      "gold_verdict": "pass",
+      "verdict": "pass",
+      "verdict_ok": true,
+      "citations": [
+        "SPC-EGRESS-07",
+        "SPC-WINDOW-07"
+      ],
+      "reason": "Both clauses specify that an R-2 dwelling unit with occupant load not more than 8 may have a single unit exit, but they do not mention the specific dimensions for this case. Therefore, we cannot determine if a second unit exit is required based on the given information alone.",
+      "retrieved": [
+        "SPC-EGRESS-07",
+        "SPC-WINDOW-07",
+        "SPC-EGRESS-08"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-EGRESS-07, SPC-WINDOW-07\nREASON: Both clauses specify that an R-2 dwelling unit with occupant load not more than 8 may have a single unit exit, but they do not mention the specific dimensions for this case. Therefore, we cannot determine if a second unit exit is required based on the given information alone.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-EGRESS-07 \u2014 Clause SPC-EGRESS-07. Title: Single unit exit permitted. Topic: egress. An R-2 dwelling unit with occupant load not more than 8 may have a single unit exit, provided that exit complies with SPC-EGRESS-02 and each sleeping room complies with\nSPC-WINDOW-07 \u2014 Clause SPC-WINDOW-07. Title: Exception: two remote unit exits. Topic: window. Emergency escape openings are not required in a sleeping room that has a door opening directly to a public way, or that is served by two remote unit-exit doors le\nSPC-EGRESS-08 \u2014 Clause SPC-EGRESS-08. Title: Unit exit door swing. Topic: egress. The dwelling-unit exit door may swing into the unit. It shall not swing into the public corridor in a way that reduces the corridor clear width below SPC-EGRESS-03 while the \n\nQuestion: Is a second unit exit required?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    },
+    {
+      "id": "G12",
+      "question": "Does the bathroom meet the ventilation rule?",
+      "gold_verdict": "undetermined",
+      "verdict": "pass",
+      "verdict_ok": false,
+      "citations": [
+        "SPC-BATH-01",
+        "SPC-BATH-02",
+        "SPC-BATH-03"
+      ],
+      "reason": "The code limits are met as follows:",
+      "retrieved": [
+        "SPC-BATH-01",
+        "SPC-BATH-02",
+        "SPC-BATH-03"
+      ],
+      "raw": "VERDICT: pass\nCITATIONS: SPC-BATH-01, SPC-BATH-02, SPC-BATH-03\nREASON: The code limits are met as follows:\n- Minimum openable area: 0.15 m\u00b2 (from SPC-BATH-01)\n- Air change rate: 6 air changes per hour (from SPC-BATH-03)\n\nBoth factors exceed the required values, so the bathroom meets the ventilation requirement.",
+      "prompt": "Plan facts:\noccupancy R-2, storey 2\nD1 unit_exit clear_width=700mm\nD2 interior clear_width=800mm\nD3 interior clear_width=700mm\nO1 cased_opening clear_width=900mm\nW1 room=bedroom 900x700mm clear=0.63m2 sill=900mm role=emergency_escape\nW2 room=living 1800x1200mm clear=2.16m2 sill=900mm role=daylight\nW3 room=bathroom size_not_on_drawing role=bathroom_ventilation\nroom bedroom area=13.12m2\nroom living area=19.68m2\nroom kitchen area=11.52m2\nroom bathroom area=4.32m2\nroom hall area=3.36m2\n\nRetrieved code:\nSPC-BATH-01 \u2014 Clause SPC-BATH-01. Title: Bathroom ventilation required. Topic: bath. Each bathroom shall be ventilated by mechanical exhaust or by an openable exterior window. One of the two methods shall be provided. A window that is drawn but not dimen\nSPC-BATH-02 \u2014 Clause SPC-BATH-02. Title: Bathroom window used for ventilation. Topic: bath. Where a bathroom relies on a window instead of mechanical exhaust, the window shall provide a net openable area of not les Limits: min_openable_m2 = 0.15.\nSPC-BATH-03 \u2014 Clause SPC-BATH-03. Title: Bathroom mechanical exhaust. Topic: bath. Where a bathroom relies on mechanical exhaust instead of an openable window, the fan shall provide not less than 6 air changes per  Limits: min_air_changes_per_hour = 6.\n\nQuestion: Does the bathroom meet the ventilation rule?\n\nThink: which fact number matters, which code limit applies, compare them.\nThen output exactly:\nVERDICT: <fail|pass|undetermined|N persons>\nCITATIONS: <SPC-... ids>\nREASON: <one sentence naming the numbers you compared>"
+    }
+  ]
+}
