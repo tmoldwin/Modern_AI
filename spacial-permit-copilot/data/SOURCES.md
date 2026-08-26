@@ -1,0 +1,24 @@
+# Data sources (block 0)
+
+Reference material only. Do **not** index `references/` in RAG. The mini-code we write later is original.
+
+## Floor plans
+
+| File | Source | License |
+| --- | --- | --- |
+| `floor_plans/apartment_simple.png` | [Apartment.png](https://commons.wikimedia.org/wiki/File:Apartment.png) (Jan Křivka, 2008) | Public domain |
+| `floor_plans/tyneside_flats.png` | [Tyneside_flat_floorplan.png](https://commons.wikimedia.org/wiki/File:Tyneside_flat_floorplan.png) (Andy Dingley, 2018) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+## Code references (flavor only, not the corpus)
+
+| File | Source | Notes |
+| --- | --- | --- |
+| `references/osha_1910.36.html` | [29 CFR 1910.36](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.36) | US federal; public domain. Exit width/height. |
+| `references/nyc_bb_2023-009.pdf` | [NYC Buildings Bulletin 2023-009](https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2023-009.pdf) | Sleeping-room emergency openings. |
+| `references/nyc_fdny_chapter10_means_of_egress.pdf` | [NYC FDNY Ch. 10](https://www.nyc.gov/assets/fdny/downloads/pdf/about/Chapter-10.pdf) | Means of egress maintenance. |
+
+## Not here yet
+
+- `floor_plans/unit_a_labeled.png` — we draw this next (known dimensions + one missing measurement)
+- `mini_code/` — synthetic clauses we write
+- `eval/` — golden questions we write
