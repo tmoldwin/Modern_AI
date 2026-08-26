@@ -8,6 +8,9 @@ Reference material only. Do **not** index `references/` in RAG. The mini-code we
 | --- | --- | --- |
 | `floor_plans/apartment_simple.png` | [Apartment.png](https://commons.wikimedia.org/wiki/File:Apartment.png) (Jan Křivka, 2008) | Public domain |
 | `floor_plans/tyneside_flats.png` | [Tyneside_flat_floorplan.png](https://commons.wikimedia.org/wiki/File:Tyneside_flat_floorplan.png) (Andy Dingley, 2018) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `floor_plans/unit_a_labeled.png` | Drawn by us (`draw_unit_a.py`) | Original |
+| `floor_plans/unit_a_legend.png` | Drawn by us (`draw_unit_a.py`) | Original |
+| `floor_plans/unit_a_facts.json` | Ground truth for Unit A (same numbers as the drawing) | Original |
 
 ## Code references (flavor only, not the corpus)
 
@@ -19,6 +22,5 @@ Reference material only. Do **not** index `references/` in RAG. The mini-code we
 
 ## Not here yet
 
-- `floor_plans/unit_a_labeled.png` — we draw this next (known dimensions + one missing measurement)
 - `mini_code/` — synthetic clauses we write
 - `eval/` — golden questions we write

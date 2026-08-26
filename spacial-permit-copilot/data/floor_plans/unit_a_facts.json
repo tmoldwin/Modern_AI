@@ -1,0 +1,122 @@
+{
+  "unit_id": "unit_a",
+  "title": "Unit A \u2014 1-bedroom dwelling",
+  "jurisdiction_flavor": "Tel Aviv / IBC-style (synthetic; not a real code)",
+  "occupancy_group": "R-2",
+  "storey_above_grade": 2,
+  "drawing_units": "mm",
+  "scale": "1:50",
+  "overall_size_m": {
+    "x": 8.0,
+    "y": 6.5
+  },
+  "rooms": [
+    {
+      "id": "bedroom",
+      "type": "bedroom",
+      "width_m": 3.2,
+      "depth_m": 4.1,
+      "area_m2": 13.12
+    },
+    {
+      "id": "living",
+      "type": "living",
+      "width_m": 4.8,
+      "depth_m": 4.1,
+      "area_m2": 19.68
+    },
+    {
+      "id": "kitchen",
+      "type": "kitchen",
+      "width_m": 4.8,
+      "depth_m": 2.4,
+      "area_m2": 11.52
+    },
+    {
+      "id": "bathroom",
+      "type": "bathroom",
+      "width_m": 1.8,
+      "depth_m": 2.4,
+      "area_m2": 4.32
+    },
+    {
+      "id": "hall",
+      "type": "hall",
+      "width_m": 1.4,
+      "depth_m": 2.4,
+      "area_m2": 3.36
+    }
+  ],
+  "doors": [
+    {
+      "id": "D1",
+      "from": "hall",
+      "to": "public_corridor",
+      "clear_width_mm": 700,
+      "role": "unit_exit"
+    },
+    {
+      "id": "D2",
+      "from": "hall",
+      "to": "bedroom",
+      "clear_width_mm": 800,
+      "role": "interior"
+    },
+    {
+      "id": "D3",
+      "from": "hall",
+      "to": "bathroom",
+      "clear_width_mm": 700,
+      "role": "interior"
+    },
+    {
+      "id": "O1",
+      "from": "hall",
+      "to": "kitchen",
+      "clear_width_mm": 900,
+      "role": "cased_opening"
+    }
+  ],
+  "windows": [
+    {
+      "id": "W1",
+      "room": "bedroom",
+      "width_mm": 900,
+      "height_mm": 700,
+      "sill_height_mm": 900,
+      "clear_opening_m2": 0.63,
+      "operable": true,
+      "noted_on_drawing": true,
+      "role": "emergency_escape"
+    },
+    {
+      "id": "W2",
+      "room": "living",
+      "width_mm": 1800,
+      "height_mm": 1200,
+      "sill_height_mm": 900,
+      "clear_opening_m2": 2.16,
+      "operable": true,
+      "noted_on_drawing": true,
+      "role": "daylight"
+    },
+    {
+      "id": "W3",
+      "room": "bathroom",
+      "width_mm": null,
+      "height_mm": null,
+      "sill_height_mm": null,
+      "clear_opening_m2": null,
+      "operable": null,
+      "noted_on_drawing": false,
+      "role": "bathroom_ventilation"
+    }
+  ],
+  "missing_measurements": [
+    {
+      "id": "W3",
+      "what": "bathroom window clear opening (width \u00d7 height)",
+      "why": "cannot decide bathroom exhaust / ventilation compliance"
+    }
+  ]
+}
