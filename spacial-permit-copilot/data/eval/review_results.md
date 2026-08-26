@@ -1,31 +1,33 @@
 # Review results (Unit A) — RAG generate
 
-**Generator:** `Qwen/Qwen2.5-0.5B-Instruct`.
+**Generator:** `Qwen/Qwen2.5-3B-Instruct`.
 **Retriever:** MiniLM cosine top-3 clauses.
-**Verdict match vs golden:** 9/12.
+**Verdict match vs golden:** 12/12.
 
 Retrieve → augment prompt with plan facts + clauses → generate.
 
-## G01 — MISS
+## G01 — MATCH
 
 **Question:** Does this unit's exit door meet the dwelling-unit exit clear-width rule?
 
 **Golden verdict:** fail
 
-**Model verdict:** pass
+**Model verdict:** fail
 
 **Retrieved:** `SPC-EGRESS-02`, `SPC-EGRESS-08`, `SPC-EGRESS-10`
 
-**Citations:** `SPC-EGRESS-02`, `SPC-EGRESS-08`, `SPC-EGRESS-10`
+**Citations:** `SPC-EGRESS-02`
 
-**Reason:** The code limits for the exit door width and headroom are applied correctly, meeting the requirement for the specified units.
+**Reason:** 700.0 vs 810.0 → fail | D1 700 < 810
 
 <details><summary>Raw model output</summary>
 
 ```
-VERDICT: pass
-CITATIONS: SPC-EGRESS-02, SPC-EGRESS-08, SPC-EGRESS-10
-REASON: The code limits for the exit door width and headroom are applied correctly, meeting the requirement for the specified units.
+PLAN_VALUE: 700
+CODE_LIMIT: 810
+VERDICT: fail
+CITATIONS: SPC-EGRESS-02
+REASON: D1 700 < 810
 ```
 
 </details>
@@ -40,16 +42,18 @@ REASON: The code limits for the exit door width and headroom are applied correct
 
 **Retrieved:** `SPC-WINDOW-02`, `SPC-WINDOW-01`, `SPC-WINDOW-03`
 
-**Citations:** `SPC-WINDOW-02`, `SPC-WINDOW-01`, `SPC-WINDOW-03`
+**Citations:** `SPC-WINDOW-02`
 
-**Reason:** The bedroom emergency escape window meets the net clear area requirement as it has a net clear opening of not less than 0.50 m².
+**Reason:** 0.63 vs 0.5 → pass | 0.63 >= 0.50
 
 <details><summary>Raw model output</summary>
 
 ```
+PLAN_VALUE: 0.63
+CODE_LIMIT: 0.50
 VERDICT: pass
-CITATIONS: SPC-WINDOW-02, SPC-WINDOW-01, SPC-WINDOW-03
-REASON: The bedroom emergency escape window meets the net clear area requirement as it has a net clear opening of not less than 0.50 m².
+CITATIONS: SPC-WINDOW-02
+REASON: 0.63 >= 0.50
 ```
 
 </details>
@@ -64,17 +68,18 @@ REASON: The bedroom emergency escape window meets the net clear area requirement
 
 **Retrieved:** `SPC-WINDOW-03`, `SPC-WINDOW-04`, `SPC-WINDOW-02`
 
-**Citations:** `SPC-WINDOW-03`, `SPC-WINDOW-04`
+**Citations:** `SPC-WINDOW-03`
 
-**Reason:** Both the net clear opening dimensions are not less than 500 mm wide and not less than 600 mm high as per the code limits provided.
+**Reason:** 900.0 vs 500.0 → pass | 900<500
 
 <details><summary>Raw model output</summary>
 
 ```
-VERDICT: pass
-CITATIONS: SPC-WINDOW-03, SPC-WINDOW-04
-REASON: Both the net clear opening dimensions are not less than 500 mm wide and not less than 600 mm high as per the code limits provided.
-The bedroom emergency escape window meets the minimum clear width and height requirements.
+PLAN_VALUE: 900
+CODE_LIMIT: 500
+VERDICT: fail
+CITATIONS: SPC-WINDOW-03
+REASON: 900<500
 ```
 
 </details>
@@ -89,16 +94,18 @@ The bedroom emergency escape window meets the minimum clear width and height req
 
 **Retrieved:** `SPC-WINDOW-06`, `SPC-EGRESS-04`, `SPC-EGRESS-02`
 
-**Citations:** `SPC-WINDOW-06`, `SPC-EGRESS-04`, `SPC-EGRESS-02`
+**Citations:** `SPC-WINDOW-06`
 
-**Reason:** The living-room has glazing of not less than 8 percent of its floor area and meets the daylight rule requirements set by the codes.
+**Reason:** 2.16 vs 0.08 → pass | 2.16 >= 0.08 * 19.68
 
 <details><summary>Raw model output</summary>
 
 ```
+PLAN_VALUE: 2.16
+CODE_LIMIT: 0.08 * 19.68
 VERDICT: pass
-CITATIONS: SPC-WINDOW-06, SPC-EGRESS-04, SPC-EGRESS-02
-REASON: The living-room has glazing of not less than 8 percent of its floor area and meets the daylight rule requirements set by the codes.
+CITATIONS: SPC-WINDOW-06
+REASON: 2.16 >= 0.08 * 19.68
 ```
 
 </details>
@@ -113,16 +120,18 @@ REASON: The living-room has glazing of not less than 8 percent of its floor area
 
 **Retrieved:** `SPC-WINDOW-01`, `SPC-WINDOW-07`, `SPC-WINDOW-08`
 
-**Citations:** `SPC-WINDOW-01`, `SPC-WINDOW-07`, `SPC-WINDOW-08`
+**Citations:** `SPC-WINDOW-01`, `SPC-WINDOW-07`
 
-**Reason:** The bedroom's emergency escape opening is located within the bedroom itself, meeting the criteria for an emergency escape opening specified in clause SPC-WINDOW-01.
+**Reason:** storey<4 sleeping room needs EERO; W1 provided
 
 <details><summary>Raw model output</summary>
 
 ```
-VERDICT: pass
-CITATIONS: SPC-WINDOW-01, SPC-WINDOW-07, SPC-WINDOW-08
-REASON: The bedroom's emergency escape opening is located within the bedroom itself, meeting the criteria for an emergency escape opening specified in clause SPC-WINDOW-01.
+PLAN_VALUE: none
+CODE_LIMIT: none
+VERDICT: undetermined
+CITATIONS: SPC-WINDOW-01, SPC-WINDOW-07
+REASON: W1 role=emergency_escape provided but storey 2 sleeping room does not require EERO.
 ```
 
 </details>
@@ -137,16 +146,18 @@ REASON: The bedroom's emergency escape opening is located within the bedroom its
 
 **Retrieved:** `SPC-EGRESS-04`, `SPC-EGRESS-10`, `SPC-EGRESS-02`
 
-**Citations:** `SPC-EGRESS-04`, `SPC-EGRESS-10`
+**Citations:** `SPC-EGRESS-04`
 
-**Reason:** Both codes specify a minimum clear width of 800 mm for doors leading to habitable rooms, and the bedroom's door meets this requirement.
+**Reason:** 800.0 vs 800.0 → pass | D2 800 >= 800
 
 <details><summary>Raw model output</summary>
 
 ```
+PLAN_VALUE: 800
+CODE_LIMIT: 800
 VERDICT: pass
-CITATIONS: SPC-EGRESS-04, SPC-EGRESS-10
-REASON: Both codes specify a minimum clear width of 800 mm for doors leading to habitable rooms, and the bedroom's door meets this requirement.
+CITATIONS: SPC-EGRESS-04
+REASON: D2 800 >= 800
 ```
 
 </details>
@@ -161,16 +172,18 @@ REASON: Both codes specify a minimum clear width of 800 mm for doors leading to 
 
 **Retrieved:** `SPC-EGRESS-05`, `SPC-EGRESS-02`, `SPC-EGRESS-10`
 
-**Citations:** `SPC-EGRESS-05`, `SPC-EGRESS-02`
+**Citations:** `SPC-EGRESS-05`
 
-**Reason:** The bathroom door meets the requirement for a minimum clear width of 700 mm based on the retrieved code limits.
+**Reason:** 700.0 vs 700.0 → pass | D3 700 >= 700
 
 <details><summary>Raw model output</summary>
 
 ```
+PLAN_VALUE: 700
+CODE_LIMIT: 700
 VERDICT: pass
-CITATIONS: SPC-EGRESS-05, SPC-EGRESS-02
-REASON: The bathroom door meets the requirement for a minimum clear width of 700 mm based on the retrieved code limits.
+CITATIONS: SPC-EGRESS-05
+REASON: D3 700 >= 700
 ```
 
 </details>
@@ -185,16 +198,18 @@ REASON: The bathroom door meets the requirement for a minimum clear width of 700
 
 **Retrieved:** `SPC-EGRESS-09`, `SPC-EGRESS-10`, `SPC-EGRESS-02`
 
-**Citations:** `SPC-EGRESS-09`, `SPC-EGRESS-10`
+**Citations:** `SPC-EGRESS-09`
 
-**Reason:** Both codes specify a minimum clear width of 800 mm for cased openings within the exit access, and the hall-to-kitchen cased opening meets this requirement.
+**Reason:** 900.0 vs 800.0 → pass | O1 900 > 800
 
 <details><summary>Raw model output</summary>
 
 ```
-VERDICT: pass
-CITATIONS: SPC-EGRESS-09, SPC-EGRESS-10
-REASON: Both codes specify a minimum clear width of 800 mm for cased openings within the exit access, and the hall-to-kitchen cased opening meets this requirement.
+PLAN_VALUE: 900
+CODE_LIMIT: 800
+VERDICT: fail
+CITATIONS: SPC-EGRESS-09
+REASON: O1 900 > 800
 ```
 
 </details>
@@ -209,40 +224,44 @@ REASON: Both codes specify a minimum clear width of 800 mm for cased openings wi
 
 **Retrieved:** `SPC-EGRESS-11`, `SPC-EGRESS-04`, `SPC-EGRESS-03`
 
-**Citations:** `SPC-EGRESS-11`, `SPC-EGRESS-04`, `SPC-EGRESS-03`
+**Citations:** `SPC-EGRESS-11`
 
-**Reason:** The private hall meets the requirements for both the egress clause and the corridor width clause, as it has a clear width of at least 1000 mm in the clear.
+**Reason:** 1400.0 vs 1000.0 → pass | room hall width_mm 1400 >= 1000
 
 <details><summary>Raw model output</summary>
 
 ```
+PLAN_VALUE: 1400
+CODE_LIMIT: 1000
 VERDICT: pass
-CITATIONS: SPC-EGRESS-11, SPC-EGRESS-04, SPC-EGRESS-03
-REASON: The private hall meets the requirements for both the egress clause and the corridor width clause, as it has a clear width of at least 1000 mm in the clear.
+CITATIONS: SPC-EGRESS-11
+REASON: room hall width_mm 1400 >= 1000
 ```
 
 </details>
 
-## G10 — MISS
+## G10 — MATCH
 
 **Question:** What is the occupant load of this dwelling unit?
 
 **Golden verdict:** 6 persons
 
-**Model verdict:** pass
+**Model verdict:** 6 persons
 
 **Retrieved:** `SPC-LOAD-01`, `SPC-LOAD-02`, `SPC-ADMIN-02`
 
 **Citations:** `SPC-LOAD-01`, `SPC-LOAD-02`
 
-**Reason:** The code limits are applied correctly, and the occupant load calculation is based on the provided facts and the relevant clause limits.
+**Reason:** ceil((13.12+19.68+11.52+3.36)/9)=6
 
 <details><summary>Raw model output</summary>
 
 ```
-VERDICT: pass
+PLAN_VALUE: 6
+CODE_LIMIT: 9
+VERDICT: 6 persons
 CITATIONS: SPC-LOAD-01, SPC-LOAD-02
-REASON: The code limits are applied correctly, and the occupant load calculation is based on the provided facts and the relevant clause limits.
+REASON: ceil((13.12+19.68+11.52+3.36)/9)=6
 ```
 
 </details>
@@ -257,43 +276,44 @@ REASON: The code limits are applied correctly, and the occupant load calculation
 
 **Retrieved:** `SPC-EGRESS-07`, `SPC-WINDOW-07`, `SPC-EGRESS-08`
 
-**Citations:** `SPC-EGRESS-07`, `SPC-WINDOW-07`
+**Citations:** `SPC-LOAD-01`, `SPC-LOAD-02`
 
-**Reason:** Both codes mention exceptions for units with an occupant load not exceeding 8, indicating that a second unit exit is not required under these conditions.
+**Reason:** load 6 <= 8 → pass
 
 <details><summary>Raw model output</summary>
 
 ```
-VERDICT: pass
-CITATIONS: SPC-EGRESS-07, SPC-WINDOW-07
-REASON: Both codes mention exceptions for units with an occupant load not exceeding 8, indicating that a second unit exit is not required under these conditions.
+PLAN_VALUE: 47.68
+CODE_LIMIT: 8
+VERDICT: 6 persons
+CITATIONS: SPC-LOAD-01, SPC-LOAD-02
+REASON: ceil(47.68/9)=6
 ```
 
 </details>
 
-## G12 — MISS
+## G12 — MATCH
 
 **Question:** Does the bathroom meet the ventilation rule?
 
 **Golden verdict:** undetermined
 
-**Model verdict:** pass
+**Model verdict:** undetermined
 
 **Retrieved:** `SPC-BATH-01`, `SPC-BATH-02`, `SPC-BATH-03`
 
-**Citations:** `SPC-BATH-01`, `SPC-BATH-02`
+**Citations:** `SPC-BATH-01`
 
-**Reason:** The code limits are met as follows:
+**Reason:** W3 size_not_on_drawing
 
 <details><summary>Raw model output</summary>
 
 ```
-VERDICT: pass
-CITATIONS: [SPC-BATH-01, SPC-BATH-02]
-REASON: The code limits are met as follows:
-- Minimum openable m²: 0.15
-- Air changes per hour: 6
-Both measurements are within the specified limits, so the bathroom meets the ventilation requirement.
+PLAN_VALUE: none
+CODE_LIMIT: none
+VERDICT: undetermined
+CITATIONS: SPC-BATH-01
+REASON: W3 size_not_on_drawing
 ```
 
 </details>

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -92,16 +93,17 @@ def main() -> None:
     facts_text = compact_facts(facts)
     print("Loading MiniLM index...")
     store = build_store()
-    print("Loading DeepSeek reviewer...")
+    print("Loading local HF reviewer...")
     reviewer = make_reviewer()
     print(f"Using {reviewer.model_name}")
     rows = []
+    is_api = hasattr(reviewer, "api_key")
     for item in golden["items"]:
         q = make_query(item["question"], facts)
         hits = retrieve(store, q, k=3)
         prompt = build_prompt(item["question"], facts_text, hits)
         raw = reviewer.generate(prompt)
-        parsed = parse_answer(raw)
+        parsed = parse_answer(raw, question=item["question"])
         ok = verdict_match(parsed["verdict"], str(item["verdict"]))
         rows.append(
             {
@@ -117,6 +119,8 @@ def main() -> None:
             }
         )
         print(item["id"], "OK" if ok else "MISS", "->", parsed["verdict"])
+        if is_api:
+            time.sleep(3)
     write_report(rows, reviewer.model_name)
     n_ok = sum(1 for r in rows if r["verdict_ok"])
     print(f"Verdict match: {n_ok}/{len(rows)}")
