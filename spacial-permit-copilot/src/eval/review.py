@@ -1,4 +1,4 @@
-"""Full RAG: MiniLM retrieve + FLAN-T5 answer every golden question.
+"""Full RAG: MiniLM retrieve + DeepSeek (or local fallback) answers golden questions.
 
 Writes data/eval/review_results.md
 
@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src import GOLDEN_PATH, REVIEW_JSON_PATH, REVIEW_MD_PATH
-from src.rag.generate import LocalReviewer, build_prompt, compact_facts, parse_answer
+from src.rag.generate import build_prompt, compact_facts, make_reviewer, parse_answer
 from src.rag.index import build_store, load_facts, make_query, retrieve
 
 
@@ -25,11 +25,9 @@ def verdict_match(predicted: str, gold: str) -> bool:
     g = gold.lower().strip()
     if g in p or p in g:
         return True
-    # Normalize undetermined variants
     und = ("undetermined", "cannot decide", "missing", "not noted", "unknown")
     if any(u in g for u in und) and any(u in p for u in und):
         return True
-    # Numeric occupant-load style
     if "person" in g:
         digits_g = "".join(ch for ch in g if ch.isdigit())
         digits_p = "".join(ch for ch in p if ch.isdigit())
@@ -43,12 +41,11 @@ def write_report(rows: list[dict], model_name: str) -> None:
     lines = [
         "# Review results (Unit A) — RAG generate",
         "",
-        f"**Generator:** `{model_name}` (local, no API key).",
+        f"**Generator:** `{model_name}`.",
         "**Retriever:** MiniLM cosine top-3 clauses.",
         f"**Verdict match vs golden:** {n_ok}/{len(rows)}.",
         "",
-        "The language model answers from retrieved code + plan facts. "
-        "That is retrieve → augment prompt → generate.",
+        "Retrieve → augment prompt with plan facts + clauses → generate.",
         "",
     ]
     for row in rows:
@@ -80,11 +77,10 @@ def write_report(rows: list[dict], model_name: str) -> None:
             "",
         ]
     REVIEW_MD_PATH.write_text("\n".join(lines), encoding="utf-8")
+    # Drop prompts from JSON dump to keep file smaller / less noisy
+    slim = [{k: v for k, v in r.items() if k != "prompt"} for r in rows]
     REVIEW_JSON_PATH.write_text(
-        json.dumps(
-            {"model": model_name, "n_match": n_ok, "n": len(rows), "items": rows},
-            indent=2,
-        )
+        json.dumps({"model": model_name, "n_match": n_ok, "n": len(rows), "items": slim}, indent=2)
         + "\n",
         encoding="utf-8",
     )
@@ -96,8 +92,8 @@ def main() -> None:
     facts_text = compact_facts(facts)
     print("Loading MiniLM index...")
     store = build_store()
-    print("Loading generator (local HF model, no API key)...")
-    reviewer = LocalReviewer()
+    print("Loading DeepSeek reviewer...")
+    reviewer = make_reviewer()
     print(f"Using {reviewer.model_name}")
     rows = []
     for item in golden["items"]:
@@ -107,25 +103,24 @@ def main() -> None:
         raw = reviewer.generate(prompt)
         parsed = parse_answer(raw)
         ok = verdict_match(parsed["verdict"], str(item["verdict"]))
-        row = {
-            "id": item["id"],
-            "question": item["question"],
-            "gold_verdict": item["verdict"],
-            "verdict": parsed["verdict"],
-            "verdict_ok": ok,
-            "citations": parsed["citations"],
-            "reason": parsed["reason"],
-            "retrieved": [h["id"] for h in hits],
-            "raw": parsed["raw"],
-            "prompt": prompt,
-        }
-        rows.append(row)
+        rows.append(
+            {
+                "id": item["id"],
+                "question": item["question"],
+                "gold_verdict": item["verdict"],
+                "verdict": parsed["verdict"],
+                "verdict_ok": ok,
+                "citations": parsed["citations"],
+                "reason": parsed["reason"],
+                "retrieved": [h["id"] for h in hits],
+                "raw": parsed["raw"],
+            }
+        )
         print(item["id"], "OK" if ok else "MISS", "->", parsed["verdict"])
     write_report(rows, reviewer.model_name)
     n_ok = sum(1 for r in rows if r["verdict_ok"])
     print(f"Verdict match: {n_ok}/{len(rows)}")
     print(f"Wrote {REVIEW_MD_PATH}")
-    print(f"Wrote {REVIEW_JSON_PATH}")
 
 
 if __name__ == "__main__":

@@ -2,4 +2,8 @@ chroma/
 __pycache__/
 *.pyc
 .venv/
+.env
+ner_model/
+.env
+ner_model/
 
