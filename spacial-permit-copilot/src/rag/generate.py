@@ -69,24 +69,28 @@ def load_dotenv(path: Path | None = None) -> None:
 
 
 class LocalReviewer:
-    """Local Hugging Face chat model (CPU-friendly)."""
+    """Local Hugging Face chat model (GPU if CUDA torch is installed)."""
 
     def __init__(self, model_name: str):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.model_name = model_name
-        print(f"  loading {model_name} (CPU; first run downloads weights)...")
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        dtype = torch.float16 if self.device.type == "cuda" else torch.float32
+        where = (
+            f"GPU ({torch.cuda.get_device_name(0)})"
+            if self.device.type == "cuda"
+            else "CPU"
+        )
+        print(f"  loading {model_name} on {where}...")
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        # float16 saves RAM vs float32; CPU still runs.
-        dtype = torch.float16 if hasattr(torch, "float16") else torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(
             model_name,
             torch_dtype=dtype,
             low_cpu_mem_usage=True,
         )
         self.model.eval()
-        self.device = torch.device("cpu")
         self.model.to(self.device)
 
     def generate(self, prompt: str, max_new_tokens: int = 160) -> str:
