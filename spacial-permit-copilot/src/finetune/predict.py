@@ -18,7 +18,8 @@ class AecNer:
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.model.to(self.device)
 
-    def predict(self, text: str) -> list[dict]:
+    def predict_word_tags(self, text: str) -> tuple[list[str], list[str]]:
+        """Return (words, predicted BIO tags) for one sentence."""
         words = text.split()
         enc = self.tokenizer(
             words,
@@ -33,7 +34,6 @@ class AecNer:
             logits = self.model(**enc).logits[0]
         pred_ids = logits.argmax(dim=-1).tolist()
 
-        # word-level: take first subword prediction
         word_tags = ["O"] * len(words)
         seen = set()
         for tid, wid in zip(pred_ids, word_ids):
@@ -42,7 +42,10 @@ class AecNer:
             seen.add(wid)
             if wid < len(words):
                 word_tags[wid] = id2label.get(tid, "O")
+        return words, word_tags
 
+    def predict(self, text: str) -> list[dict]:
+        words, word_tags = self.predict_word_tags(text)
         entities: list[dict] = []
         i = 0
         while i < len(words):

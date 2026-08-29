@@ -1,0 +1,1044 @@
+{
+  "f1": 0.96875,
+  "precision": 0.96875,
+  "recall": 0.96875,
+  "tp": 31,
+  "fp": 1,
+  "fn": 1,
+  "n_correct": 11,
+  "n_partial": 1,
+  "n_wrong": 0,
+  "items": [
+    {
+      "id": "G01",
+      "question": "Does this unit's exit door meet the dwelling-unit exit clear-width rule?",
+      "reference_verdict": "fail",
+      "eval_sentence": "G01 : plan notes mention 700 mm .",
+      "tokens": [
+        "G01",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "700",
+        "mm",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "700 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "D1"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "700 mm",
+          "label": "EGRESS_WIDTH",
+          "start_word": 5
+        }
+      ],
+      "entity_tp": 1,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 8,
+      "token_total": 8
+    },
+    {
+      "id": "G02",
+      "question": "Does the bedroom emergency-escape window meet the net clear area rule?",
+      "reference_verdict": "pass",
+      "eval_sentence": "G02 : plan notes mention 0.63 m2 , bedroom .",
+      "tokens": [
+        "G02",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "0.63",
+        "m2",
+        ",",
+        "bedroom",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "0.63 m2",
+          "label": "WINDOW",
+          "entity_id": "W1"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "0.63",
+          "label": "WINDOW",
+          "start_word": 5
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 8
+        }
+      ],
+      "entity_tp": 1,
+      "entity_fp": 1,
+      "entity_fn": 1,
+      "entity_verdict": "PARTIAL",
+      "token_accuracy": 0.9,
+      "token_ok": 9,
+      "token_total": 10
+    },
+    {
+      "id": "G03",
+      "question": "Does the bedroom emergency-escape window meet the minimum clear width and height?",
+      "reference_verdict": "pass",
+      "eval_sentence": "G03 : plan notes mention 900 x 700 mm , bedroom .",
+      "tokens": [
+        "G03",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "900",
+        "x",
+        "700",
+        "mm",
+        ",",
+        "bedroom",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "900 x 700 mm",
+          "label": "WINDOW",
+          "entity_id": "W1"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "900 x 700 mm",
+          "label": "WINDOW",
+          "start_word": 5
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 10
+        }
+      ],
+      "entity_tp": 2,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 12,
+      "token_total": 12
+    },
+    {
+      "id": "G04",
+      "question": "Does the living-room glazing meet the daylight rule?",
+      "reference_verdict": "pass",
+      "eval_sentence": "G04 : plan notes mention living , 19.68 m2 , 1800 x 1200 mm .",
+      "tokens": [
+        "G04",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "living",
+        ",",
+        "19.68",
+        "m2",
+        ",",
+        "1800",
+        "x",
+        "1200",
+        "mm",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        },
+        {
+          "text": "19.68 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "living"
+        },
+        {
+          "text": "1800 x 1200 mm",
+          "label": "WINDOW",
+          "entity_id": "W2"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "start_word": 5
+        },
+        {
+          "text": "19.68 m2",
+          "label": "OCCUPANCY_LOAD",
+          "start_word": 7
+        },
+        {
+          "text": "1800 x 1200 mm",
+          "label": "WINDOW",
+          "start_word": 10
+        }
+      ],
+      "entity_tp": 3,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 15,
+      "token_total": 15
+    },
+    {
+      "id": "G05",
+      "question": "Is an emergency escape opening required in the bedroom, and is one provided?",
+      "reference_verdict": "pass",
+      "eval_sentence": "G05 : plan notes mention R-2 , bedroom , storey 2 .",
+      "tokens": [
+        "G05",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "R-2",
+        ",",
+        "bedroom",
+        ",",
+        "storey",
+        "2",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY",
+        "I-OCCUPANCY",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY",
+        "I-OCCUPANCY",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "R-2",
+          "label": "OCCUPANCY",
+          "entity_id": "unit_a"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "storey 2",
+          "label": "OCCUPANCY",
+          "entity_id": "unit_a"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "R-2",
+          "label": "OCCUPANCY",
+          "start_word": 5
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 7
+        },
+        {
+          "text": "storey 2",
+          "label": "OCCUPANCY",
+          "start_word": 9
+        }
+      ],
+      "entity_tp": 3,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 12,
+      "token_total": 12
+    },
+    {
+      "id": "G06",
+      "question": "Does the door from the hall into the bedroom meet the habitable-room door width rule?",
+      "reference_verdict": "pass",
+      "eval_sentence": "G06 : plan notes mention hall , bedroom , 800 mm .",
+      "tokens": [
+        "G06",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "hall",
+        ",",
+        "bedroom",
+        ",",
+        "800",
+        "mm",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "800 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "D2"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "start_word": 5
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 7
+        },
+        {
+          "text": "800 mm",
+          "label": "EGRESS_WIDTH",
+          "start_word": 9
+        }
+      ],
+      "entity_tp": 3,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 12,
+      "token_total": 12
+    },
+    {
+      "id": "G07",
+      "question": "Does the bathroom door meet the bathroom door width rule?",
+      "reference_verdict": "pass",
+      "eval_sentence": "G07 : plan notes mention 700 mm , bathroom .",
+      "tokens": [
+        "G07",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "700",
+        "mm",
+        ",",
+        "bathroom",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "700 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "D3"
+        },
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "700 mm",
+          "label": "EGRESS_WIDTH",
+          "start_word": 5
+        },
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "start_word": 8
+        }
+      ],
+      "entity_tp": 2,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 10,
+      "token_total": 10
+    },
+    {
+      "id": "G08",
+      "question": "Does the hall-to-kitchen cased opening meet the exit-access opening width rule?",
+      "reference_verdict": "pass",
+      "eval_sentence": "G08 : plan notes mention hall , kitchen , 900 mm .",
+      "tokens": [
+        "G08",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "hall",
+        ",",
+        "kitchen",
+        ",",
+        "900",
+        "mm",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "900 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "O1"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "start_word": 5
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "start_word": 7
+        },
+        {
+          "text": "900 mm",
+          "label": "EGRESS_WIDTH",
+          "start_word": 9
+        }
+      ],
+      "entity_tp": 3,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 12,
+      "token_total": 12
+    },
+    {
+      "id": "G09",
+      "question": "Does the private hall meet the dwelling-unit hall width rule?",
+      "reference_verdict": "pass",
+      "eval_sentence": "G09 : plan notes mention hall , 1.40 m .",
+      "tokens": [
+        "G09",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "hall",
+        ",",
+        "1.40",
+        "m",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "1.40 m",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "hall"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "start_word": 5
+        },
+        {
+          "text": "1.40 m",
+          "label": "EGRESS_WIDTH",
+          "start_word": 7
+        }
+      ],
+      "entity_tp": 2,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 10,
+      "token_total": 10
+    },
+    {
+      "id": "G10",
+      "question": "What is the occupant load of this dwelling unit?",
+      "reference_verdict": "6 persons",
+      "eval_sentence": "G10 : plan notes mention bedroom , 13.12 m2 , living , 19.68 m2 , kitchen , 11.52 m2 , hall , 3.36 m2 .",
+      "tokens": [
+        "G10",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "bedroom",
+        ",",
+        "13.12",
+        "m2",
+        ",",
+        "living",
+        ",",
+        "19.68",
+        "m2",
+        ",",
+        "kitchen",
+        ",",
+        "11.52",
+        "m2",
+        ",",
+        "hall",
+        ",",
+        "3.36",
+        "m2",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "13.12 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        },
+        {
+          "text": "19.68 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "living"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "11.52 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "3.36 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "hall"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 5
+        },
+        {
+          "text": "13.12 m2",
+          "label": "OCCUPANCY_LOAD",
+          "start_word": 7
+        },
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "start_word": 10
+        },
+        {
+          "text": "19.68 m2",
+          "label": "OCCUPANCY_LOAD",
+          "start_word": 12
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "start_word": 15
+        },
+        {
+          "text": "11.52 m2",
+          "label": "OCCUPANCY_LOAD",
+          "start_word": 17
+        },
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "start_word": 20
+        },
+        {
+          "text": "3.36 m2",
+          "label": "OCCUPANCY_LOAD",
+          "start_word": 22
+        }
+      ],
+      "entity_tp": 8,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 25,
+      "token_total": 25
+    },
+    {
+      "id": "G11",
+      "question": "Is a second unit exit required?",
+      "reference_verdict": "pass",
+      "eval_sentence": "G11 : plan notes mention 6 persons .",
+      "tokens": [
+        "G11",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "6",
+        "persons",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "6 persons",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "unit_a"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "6 persons",
+          "label": "OCCUPANCY_LOAD",
+          "start_word": 5
+        }
+      ],
+      "entity_tp": 1,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 8,
+      "token_total": 8
+    },
+    {
+      "id": "G12",
+      "question": "Does the bathroom meet the ventilation rule?",
+      "reference_verdict": "undetermined",
+      "eval_sentence": "G12 : plan notes mention bathroom , SIZE NOT NOTED .",
+      "tokens": [
+        "G12",
+        ":",
+        "plan",
+        "notes",
+        "mention",
+        "bathroom",
+        ",",
+        "SIZE",
+        "NOT",
+        "NOTED",
+        "."
+      ],
+      "expected_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "predicted_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "expected_entities": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "SIZE NOT NOTED",
+          "label": "WINDOW",
+          "entity_id": "W3"
+        }
+      ],
+      "predicted_entities": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "start_word": 5
+        },
+        {
+          "text": "SIZE NOT NOTED",
+          "label": "WINDOW",
+          "start_word": 7
+        }
+      ],
+      "entity_tp": 2,
+      "entity_fp": 0,
+      "entity_fn": 0,
+      "entity_verdict": "CORRECT",
+      "token_accuracy": 1.0,
+      "token_ok": 11,
+      "token_total": 11
+    }
+  ]
+}

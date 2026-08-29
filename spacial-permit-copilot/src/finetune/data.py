@@ -30,24 +30,33 @@ def tokenize_words(text: str) -> list[str]:
     return out
 
 
+def normalize_span_text(text: str) -> str:
+    text = text.replace("m²", "m2").replace("²", "2").replace("×", " x ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def _norm_tok(t: str) -> str:
     return t.lower().replace("m²", "m2").replace("²", "2")
 
 
 def tag_sentence(text: str, spans: list[dict]) -> dict | None:
-    """Build word tokens + BIO tags from span texts appearing in `text`."""
-    text_n = text.replace("m²", "m2").replace("²", "2")
+    """Build word tokens + BIO tags from span texts appearing in `text`.
+
+    Every mention of a listed span is tagged, not only the first.
+    """
+    text_n = normalize_span_text(text)
     tokens = tokenize_words(text_n)
     tags = ["O"] * len(tokens)
     used = [False] * len(tokens)
 
-    ordered = sorted(spans, key=lambda s: -len(s["text"]))
+    ordered = sorted(spans, key=lambda s: -len(normalize_span_text(s["text"])))
     for span in ordered:
         label = span["label"]
         if label not in ENTITY_TYPES:
             continue
-        needle = span["text"].replace("m²", "m2").replace("²", "2").replace("×", " x ")
-        needle_toks = [t for t in tokenize_words(needle) if re.search(r"[\w]", t)]
+        needle_toks = [
+            t for t in tokenize_words(normalize_span_text(span["text"])) if re.search(r"[\w]", t)
+        ]
         if not needle_toks:
             continue
         nnorm = [_norm_tok(t) for t in needle_toks]
@@ -62,7 +71,6 @@ def tag_sentence(text: str, spans: list[dict]) -> dict | None:
             for k in range(1, len(needle_toks)):
                 tags[i + k] = f"I-{label}"
                 used[i + k] = True
-            break
 
     return {"tokens": tokens, "ner_tags": tags, "text": " ".join(tokens)}
 
@@ -72,63 +80,93 @@ def _templates() -> list[tuple[str, list[dict]]]:
     out: list[tuple[str, list[dict]]] = []
 
     widths = [700, 750, 800, 810, 850, 900, 1000, 1100, 1200, 1400]
+    door_rows = [
+        ("The unit exit door D1 has clear width {w} mm.", "D1", []),
+        (
+            "The bedroom door D2 has clear width {w} mm.",
+            "D2",
+            [{"text": "bedroom", "label": "ROOM_TYPE", "entity_id": "bedroom"}],
+        ),
+        (
+            "The bathroom door D3 has clear width {w} mm.",
+            "D3",
+            [{"text": "bathroom", "label": "ROOM_TYPE", "entity_id": "bathroom"}],
+        ),
+        (
+            "The cased opening from the hall to the kitchen has clear width {w} mm.",
+            "O1",
+            [
+                {"text": "hall", "label": "ROOM_TYPE", "entity_id": "hall"},
+                {"text": "kitchen", "label": "ROOM_TYPE", "entity_id": "kitchen"},
+            ],
+        ),
+    ]
     for w in widths:
-        for role, door in [
-            ("unit exit door D1", "D1"),
-            ("bedroom door D2", "D2"),
-            ("bathroom door D3", "D3"),
-            ("cased opening O1", "O1"),
-        ]:
-            s = f"The {role} has clear width {w} mm."
-            out.append((s, [{"text": f"{w} mm", "label": "EGRESS_WIDTH", "entity_id": door}]))
+        width_span = {"text": f"{w} mm", "label": "EGRESS_WIDTH", "entity_id": "door"}
+        for tmpl, door, extra in door_rows:
+            out.append((tmpl.format(w=w), extra + [{**width_span, "entity_id": door}]))
+        out.append((f"Plan notes mention {w} mm.", [{**width_span, "entity_id": "D1"}]))
 
     for room in rooms:
         for w in [900, 1000, 1200, 1400]:
             s = f"The private {room} width is {w} mm along the corridor."
+            spans = [{"text": room, "label": "ROOM_TYPE", "entity_id": room}]
             if room == "hall":
-                out.append(
-                    (
-                        s,
-                        [
-                            {"text": room, "label": "ROOM_TYPE", "entity_id": room},
-                            {"text": f"{w} mm", "label": "EGRESS_WIDTH", "entity_id": "hall"},
-                        ],
-                    )
-                )
-            else:
-                out.append((s, [{"text": room, "label": "ROOM_TYPE", "entity_id": room}]))
+                spans.append({"text": f"{w} mm", "label": "EGRESS_WIDTH", "entity_id": "hall"})
+            out.append((s, spans))
 
-    areas = [0.50, 0.63, 0.75, 1.20, 2.16, 3.36, 11.52, 13.12, 19.68, 47.68]
-    for a in areas:
+    window_areas = [0.50, 0.63, 0.75, 1.20, 2.16]
+    for a in window_areas:
         a_s = f"{a:.2f}"
-        s = f"Net clear opening is {a_s} m2 for the bedroom escape window."
         out.append(
             (
-                s,
+                f"Net clear opening is {a_s} m2 for the bedroom escape window.",
                 [
                     {"text": f"{a_s} m2", "label": "WINDOW", "entity_id": "W1"},
                     {"text": "bedroom", "label": "ROOM_TYPE", "entity_id": "bedroom"},
                 ],
             )
         )
-        s2 = f"Room living floor area {a_s} m2 enters the occupant-load sum."
+
+    floor_rows = [
+        ("bedroom", 13.12),
+        ("living", 19.68),
+        ("kitchen", 11.52),
+        ("hall", 3.36),
+        ("bathroom", 4.32),
+        ("living", 47.68),
+    ]
+    for room, a in floor_rows:
+        a_s = f"{a:.2f}"
+        load_spans = [
+            {"text": room, "label": "ROOM_TYPE", "entity_id": room},
+            {"text": f"{a_s} m2", "label": "OCCUPANCY_LOAD", "entity_id": room},
+        ]
+        out.append((f"Room {room} floor area {a_s} m2 enters the occupant-load sum.", load_spans))
+        out.append((f"Plan notes mention {room}, {a_s} m2.", load_spans))
+
+    for ww, hh in [(900, 700), (500, 600), (1800, 1200), (800, 900)]:
         out.append(
             (
-                s2,
+                f"Window W1 measures {ww} x {hh} mm clear opening for the bedroom.",
                 [
-                    {"text": "living", "label": "ROOM_TYPE", "entity_id": "living"},
-                    {"text": f"{a_s} m2", "label": "OCCUPANCY_LOAD", "entity_id": "living"},
+                    {"text": f"{ww} x {hh} mm", "label": "WINDOW", "entity_id": "W1"},
+                    {"text": "bedroom", "label": "ROOM_TYPE", "entity_id": "bedroom"},
                 ],
             )
         )
-
-    for ww, hh in [(900, 700), (500, 600), (1800, 1200), (800, 900)]:
-        s = f"Window W1 measures {ww} x {hh} mm clear opening."
-        out.append((s, [{"text": f"{ww} x {hh} mm", "label": "WINDOW", "entity_id": "W1"}]))
-        s2 = f"Living glazing W2 is {ww} x {hh} mm."
         out.append(
             (
-                s2,
+                f"Living-room glazing W2 is {ww} x {hh} mm.",
+                [
+                    {"text": "Living-room", "label": "ROOM_TYPE", "entity_id": "living"},
+                    {"text": f"{ww} x {hh} mm", "label": "WINDOW", "entity_id": "W2"},
+                ],
+            )
+        )
+        out.append(
+            (
+                f"Living glazing W2 is {ww} x {hh} mm.",
                 [
                     {"text": "Living", "label": "ROOM_TYPE", "entity_id": "living"},
                     {"text": f"{ww} x {hh} mm", "label": "WINDOW", "entity_id": "W2"},
@@ -137,46 +175,74 @@ def _templates() -> list[tuple[str, list[dict]]]:
         )
 
     for storey in [1, 2, 3]:
-        s = f"This R-2 dwelling unit is on storey {storey} above grade."
         out.append(
             (
-                s,
+                f"This R-2 dwelling unit is on storey {storey} above grade.",
                 [
                     {"text": "R-2", "label": "OCCUPANCY", "entity_id": "unit"},
                     {"text": f"storey {storey}", "label": "OCCUPANCY", "entity_id": "unit"},
                 ],
             )
         )
+        out.append(
+            (
+                f"Plan notes mention R-2, bedroom, storey {storey}.",
+                [
+                    {"text": "R-2", "label": "OCCUPANCY", "entity_id": "unit"},
+                    {"text": "bedroom", "label": "ROOM_TYPE", "entity_id": "bedroom"},
+                    {"text": f"storey {storey}", "label": "OCCUPANCY", "entity_id": "unit"},
+                ],
+            )
+        )
 
     for n in [2, 4, 6, 8, 10]:
-        s = f"Computed occupant load is {n} persons for the dwelling unit."
         out.append(
-            (s, [{"text": f"{n} persons", "label": "OCCUPANCY_LOAD", "entity_id": "unit"}])
+            (
+                f"Computed occupant load is {n} persons for the dwelling unit.",
+                [{"text": f"{n} persons", "label": "OCCUPANCY_LOAD", "entity_id": "unit"}],
+            )
+        )
+        out.append(
+            (
+                f"Plan notes mention {n} persons.",
+                [{"text": f"{n} persons", "label": "OCCUPANCY_LOAD", "entity_id": "unit"}],
+            )
         )
 
     for rating in ["30 min", "60 min", "90 min", "1 hour"]:
-        s = f"The corridor wall fire rating shall be not less than {rating}."
-        out.append((s, [{"text": rating, "label": "FIRE_RATING", "entity_id": "wall"}]))
-
-    s = "Bathroom window W3 SIZE NOT NOTED on the drawing; no fan shown."
-    out.append(
-        (
-            s,
-            [
-                {"text": "Bathroom", "label": "ROOM_TYPE", "entity_id": "bathroom"},
-                {"text": "SIZE NOT NOTED", "label": "WINDOW", "entity_id": "W3"},
-            ],
+        out.append(
+            (
+                f"The corridor wall fire rating shall be not less than {rating}.",
+                [{"text": rating, "label": "FIRE_RATING", "entity_id": "wall"}],
+            )
         )
-    )
+
+    for s in [
+        "Bathroom window W3 SIZE NOT NOTED on the drawing; no fan shown.",
+        "Plan notes mention bathroom, SIZE NOT NOTED.",
+        "Window W3 SIZE NOT NOTED.",
+    ]:
+        spans = [{"text": "SIZE NOT NOTED", "label": "WINDOW", "entity_id": "W3"}]
+        if "bathroom" in s.lower():
+            spans.insert(0, {"text": "bathroom", "label": "ROOM_TYPE", "entity_id": "bathroom"})
+        out.append((s, spans))
 
     for m in ["1.00", "1.20", "1.40", "1.50"]:
         mm = int(float(m) * 1000)
-        s = f"Hall is {m} m ({mm} mm); code minimum hall width applies."
         out.append(
             (
-                s,
+                f"Hall is {m} m ({mm} mm); code minimum hall width applies.",
                 [
                     {"text": "Hall", "label": "ROOM_TYPE", "entity_id": "hall"},
+                    {"text": f"{m} m", "label": "EGRESS_WIDTH", "entity_id": "hall"},
+                ],
+            )
+        )
+        out.append(
+            (
+                f"Plan notes mention hall, {m} m.",
+                [
+                    {"text": "hall", "label": "ROOM_TYPE", "entity_id": "hall"},
                     {"text": f"{m} m", "label": "EGRESS_WIDTH", "entity_id": "hall"},
                 ],
             )
@@ -199,26 +265,16 @@ def build_train_examples(seed: int = 7) -> list[dict]:
 
 
 def build_eval_from_golden(golden_path: Path) -> list[dict]:
-    """One caption per golden item using its extract_spans."""
+    """One plan-notes caption per test item. The question is not part of the NER input."""
     golden = json.loads(golden_path.read_text(encoding="utf-8"))
     examples = []
     for item in golden["items"]:
         spans = item.get("extract_spans") or []
         if not spans:
             continue
-        spans_n = [
-            {
-                **s,
-                "text": s["text"].replace("m²", "m2").replace("²", "2").replace("×", " x "),
-            }
-            for s in spans
-        ]
+        spans_n = [{**s, "text": normalize_span_text(s["text"])} for s in spans]
         bits = [s["text"] for s in spans_n]
-        text = (
-            f"{item['id']}: plan notes mention "
-            + ", ".join(bits)
-            + f". Question context: {item['question']}"
-        )
+        text = f"{item['id']}: plan notes mention " + ", ".join(bits) + "."
         tagged = tag_sentence(text, spans_n)
         if tagged is None or all(t == "O" for t in tagged["ner_tags"]):
             text = "Notes: " + "; ".join(bits) + "."

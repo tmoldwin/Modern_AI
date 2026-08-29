@@ -19,27 +19,23 @@ from src.finetune.predict import AecNer
 
 
 def _norm(s: str) -> str:
-    return (
+    text = (
         s.lower()
         .replace("m²", "m2")
         .replace("²", "2")
         .replace("×", "x")
-        .replace("  ", " ")
-        .strip()
+        .replace(" x ", " x ")
     )
+    return " ".join(text.split())
 
 
 def match_entities(pred: list[dict], gold: list[dict]) -> tuple[int, int, int]:
-    """Strict-ish: same label + normalized text equality. Returns tp, fp, fn."""
-    gold_left = [(_norm(g["text"]), g["label"]) for g in gold]
-    tp = 0
-    for p in pred:
-        key = (_norm(p["text"]), p["label"])
-        if key in gold_left:
-            gold_left.remove(key)
-            tp += 1
-    fp = len(pred) - tp
-    fn = len(gold_left)
+    """Same label + normalized text. Duplicate mentions of one fact count once."""
+    gold_set = {(_norm(g["text"]), g["label"]) for g in gold}
+    pred_set = {(_norm(p["text"]), p["label"]) for p in pred}
+    tp = len(gold_set & pred_set)
+    fp = len(pred_set - gold_set)
+    fn = len(gold_set - pred_set)
     return tp, fp, fn
 
 
@@ -72,7 +68,7 @@ def main() -> None:
             {
                 "id": ex.get("id"),
                 "text": ex["text"],
-                "gold": gold,
+                "expected": ex.get("gold_spans") or [],
                 "pred": pred,
                 "tp": t,
                 "fp": f_p,
@@ -85,12 +81,13 @@ def main() -> None:
     rec = tp / (tp + fn) if (tp + fn) else 0.0
 
     lines = [
-        "# NER F1 (Unit A golden captions)",
+        "# NER F1 (Unit A reference captions)",
         "",
         f"**Model:** `{NER_MODEL_DIR.name}` (DistilBERT token classification).",
         f"**Entity micro-F1:** {score:.3f} (P={prec:.3f}, R={rec:.3f}; tp={tp} fp={fp} fn={fn}).",
         "",
-        "Eval captions are built from `golden.json` `extract_spans` (text NER, not the PNG).",
+        "Reference entities come from `golden.json` → `extract_spans` (text NER, not the PNG).",
+        "See `ner_eval_panel.md` for vocabulary and full token tables.",
         "",
     ]
     for r in rows:
@@ -100,9 +97,9 @@ def main() -> None:
             "",
             f"**Text:** {r['text']}",
             "",
-            f"**Gold:** {r['gold']}",
+            f"**Expected:** {r['expected']}",
             "",
-            f"**Pred:** {r['pred']}",
+            f"**Predicted:** {r['pred']}",
             "",
         ]
 

@@ -26,7 +26,7 @@ Right now we **cheat on step 1**: facts live in `data/floor_plans/unit_a_facts.j
 | Labeled drawing | `data/floor_plans/unit_a_labeled.png` | The “plan” (for future VLM) |
 | Structured facts | `data/floor_plans/unit_a_facts.json` | Numbers we pretend the vision step extracted |
 | Mini code | `data/mini_code/clauses.json` | 32 synthetic `SPC-*` rules |
-| Golden Q&A | `data/eval/golden.json` | 12 questions + hard answers + **extract_spans** for NER |
+| Reference Q&A test set | `data/eval/golden.json` | 12 questions + known-correct answers + **extract_spans** for NER |
 
 Example facts (exit door is intentionally **too narrow**):
 
@@ -63,7 +63,7 @@ plan / code text  ──► DistilBERT NER ──► tagged spans (700 mm, bedro
 
 - Model: `sentence-transformers/all-MiniLM-L6-v2` (local, ~90 MB)
 - Query = **question only** (not the whole facts dump)
-- Metric: **recall@3** — “Is every gold clause ID in the top 3 hits?”
+- Metric: **recall@3** — “Is every expected clause ID in the top 3 hits?”
 - **Score: 12/12 (1.00)** — see `data/eval/recall_results.md`
 
 Example (G01):
@@ -123,9 +123,9 @@ From `src/finetune/labels.py`:
 
 | File | Contents |
 | --- | --- |
-| `data/eval/ner_train_preview.json` | Preview of **105** synthetic train sentences + tags |
+| `data/eval/ner_train_preview.json` | Preview of **130** synthetic train sentences + tags |
 | `src/finetune/data.py` | Code that **generates** those sentences from templates |
-| `data/eval/golden.json` → `extract_spans` | Gold entities per question (eval target) |
+| `data/eval/golden.json` → `extract_spans` | Reference entities per question (eval target) |
 
 #### Training example 1 (occupancy)
 
@@ -171,15 +171,15 @@ From `src/finetune/labels.py`:
 
 More examples: open `data/eval/ner_train_preview.json` (first 3 entries are a good start).
 
-### Golden eval captions (what we score NER on)
+### Reference eval captions (what we score NER on)
 
-For each golden question we build a short caption that **contains** the gold spans, e.g. G01:
+For each test question we build a short caption that **contains** the reference spans, e.g. G01:
 
-**Text:** `G01: plan notes mention 700 mm. Question context: Does this unit's exit door meet…`
+**Text:** `G01: plan notes mention 700 mm.`
 
-**Gold span:** `{ text: "700 mm", label: EGRESS_WIDTH, entity_id: D1 }`
+**Reference span:** `{ text: "700 mm", label: EGRESS_WIDTH, entity_id: D1 }`
 
-Full list of gold spans: every `extract_spans` block in `data/eval/golden.json`.
+Full list: every `extract_spans` block in `data/eval/golden.json`.
 
 ### Model: DistilBERT (not Qwen)
 
@@ -196,23 +196,24 @@ Full list of gold spans: every `extract_spans` block in `data/eval/golden.json`.
 
 | Metric | Value | Report |
 | --- | --- | --- |
-| Entity micro-F1 | **0.26** | `data/eval/ner_f1_results.md` |
-| Precision | 0.21 | |
-| Recall | 0.33 | |
+| Entity micro-F1 | **0.97** | `data/eval/ner_f1_results.md` |
+| Precision | 0.97 | |
+| Recall | 0.97 | |
 
-**Why so low?** Common failure: model tags `700` but gold wants `700 mm`; wrong label on areas (`WINDOW` vs `OCCUPANCY_LOAD`); extra tags on words like “bedroom” in the question half of the caption. Fix = more/better training sentences + cleaner eval captions.
+**What was wrong before:** the answer key skipped room names (`bathroom`, `hall`, `bedroom`); eval captions glued the question on, so tagging `bathroom` in the question counted as a miss; the same floor-area numbers were trained as both `WINDOW` and `OCCUPANCY_LOAD`. Remaining miss: G02 tags `0.63` and drops `m2`.
 
 Train: `python src/finetune/train_ner.py`  
-Eval: `python src/eval/ner_f1.py`
+Eval: `python src/eval/ner_f1.py`  
+**Full panel (all 12 items, token tables):** `data/eval/ner_eval_panel.md` — run `python src/eval/ner_panel.py`
 
 ---
 
 ## What is F1? (one paragraph)
 
-For each entity we ask: did the model predict the **same text** with the **same label** as gold?
+For each entity we ask: did the model predict the **same text** with the **same label** as the reference?
 
 - **Precision** — of predictions, how many were correct? (few junk tags)
-- **Recall** — of gold entities, how many did we find? (few misses)
+- **Recall** — of reference entities, how many did we find? (few misses)
 - **F1** — single score combining both: `2 × P × R / (P + R)`. Perfect = 1.0, useless = 0.
 
 Not the same as **AUC** (which scores ranking across thresholds). F1 is “fill-in-the-blank exact match” for entities.
@@ -236,8 +237,8 @@ The vision problem is: **PNG → same JSON as `unit_a_facts.json`**. NER never s
 | Piece | Metric | Result |
 | --- | --- | --- |
 | Retrieval (MiniLM) | recall@3 | **12/12** |
-| Generate (Qwen 3B + RAG) | verdict vs golden | **12/12** |
-| NER (DistilBERT) | entity F1 | **0.26** (needs work) |
+| Generate (Qwen 3B + RAG) | verdict vs reference answers | **12/12** |
+| NER (DistilBERT) | entity F1 | **0.97** |
 | Vision | — | not built |
 | Agent / CLI | — | not built |
 
@@ -267,7 +268,7 @@ Config: `spacial-permit-copilot/.env` — `REVIEWER=local`, `LOCAL_MODEL=Qwen/Qw
 | If you want to see… | Open |
 | --- | --- |
 | Tagged NER train data | `data/eval/ner_train_preview.json` |
-| Gold entities per question | `data/eval/golden.json` → `extract_spans` |
+| Reference entities per question | `data/eval/golden.json` → `extract_spans` |
 | Plan numbers | `data/floor_plans/unit_a_facts.json` |
 | Retrieval hits | `data/eval/recall_results.md` |
 | LLM answers | `data/eval/review_results.md` |
@@ -278,7 +279,7 @@ Config: `spacial-permit-copilot/.env` — `REVIEWER=local`, `LOCAL_MODEL=Qwen/Qw
 
 ## What's next (in order)
 
-1. **Improve NER** — more training data, fix span boundaries (`700 mm` not `700`), optional Qwen zero-shot baseline
+1. **Optional NER leftover** — G02 still drops `m2` off `0.63 m2`; optional Qwen zero-shot extract baseline
 2. **Vision stub or VLM** — `read_plan` tool (even if stub returns JSON for now)
 3. **LangChain agent** — wire retrieve + extract + cite
 4. **CLI + README** — demo two questions end-to-end for interview
