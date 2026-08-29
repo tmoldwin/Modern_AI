@@ -237,36 +237,48 @@ def compact_clause(hit: dict) -> str:
 
 def compact_facts(facts: dict) -> str:
     lines = [
-        f"occupancy {facts['occupancy_group']}, storey {facts['storey_above_grade']}",
+        f"occupancy {facts.get('occupancy_group', '?')}, "
+        f"storey {facts.get('storey_above_grade', '?')}",
     ]
-    for d in facts["doors"]:
-        lines.append(f"{d['id']} {d['role']} clear_width={d['clear_width_mm']}mm")
-    for w in facts["windows"]:
+    for d in facts.get("doors") or []:
+        lines.append(
+            f"{d.get('id', '?')} {d.get('role', '?')} "
+            f"clear_width={d.get('clear_width_mm', '?')}mm"
+        )
+    for w in facts.get("windows") or []:
         if w.get("noted_on_drawing"):
             sill = w.get("sill_height_mm")
             sill_part = f" sill={sill}mm" if sill is not None else ""
+            w_mm = w.get("width_mm", "?")
+            h_mm = w.get("height_mm", "?")
+            clear_m2 = w.get("clear_opening_m2", "?")
             lines.append(
-                f"{w['id']} room={w['room']} {w['width_mm']}x{w['height_mm']}mm "
-                f"clear={w['clear_opening_m2']}m2{sill_part} "
+                f"{w.get('id', '?')} room={w.get('room', '?')} {w_mm}x{h_mm}mm "
+                f"clear={clear_m2}m2{sill_part} "
                 f"role={w.get('role', '?')}"
             )
         else:
             lines.append(
-                f"{w['id']} room={w['room']} size_not_on_drawing role={w.get('role', '?')}"
+                f"{w.get('id', '?')} room={w.get('room', '?')} size_not_on_drawing "
+                f"role={w.get('role', '?')}"
             )
-    for r in facts["rooms"]:
-        # Include width — needed for hall-width questions (G09).
+    for r in facts.get("rooms") or []:
+        # Include width - needed for hall-width questions (G09).
         w = r.get("width_m")
         depth = r.get("depth_m")
+        area = r.get("area_m2", "?")
+        rid = r.get("id", "?")
         if w is not None and depth is not None:
             lines.append(
-                f"room {r['id']} {w}x{depth}m "
-                f"width={int(round(w * 1000))}mm area={r['area_m2']}m2"
+                f"room {rid} {w}x{depth}m "
+                f"width={int(round(w * 1000))}mm area={area}m2"
             )
         else:
-            lines.append(f"room {r['id']} area={r['area_m2']}m2")
+            lines.append(f"room {rid} area={area}m2")
     for m in facts.get("missing_measurements") or []:
-        lines.append(f"MISSING {m['id']}: {m['what']} ({m['why']})")
+        lines.append(
+            f"MISSING {m.get('id', '?')}: {m.get('what', '?')} ({m.get('why', '?')})"
+        )
     return "\n".join(lines)
 
 
