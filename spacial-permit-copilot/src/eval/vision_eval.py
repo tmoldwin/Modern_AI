@@ -44,7 +44,14 @@ def compare(reference: dict, predicted: dict) -> list[dict]:
         reference.get("storey_above_grade") == predicted.get("storey_above_grade"))
 
     ref_rooms = _by_id(reference.get("rooms") or [])
-    pred_rooms = _by_id(predicted.get("rooms") or [])
+    from src.vision.read_plan import ROOM_ID_ALIASES
+
+    pred_rooms = {}
+    for x in predicted.get("rooms") or []:
+        rid = x.get("id")
+        if not rid:
+            continue
+        pred_rooms[ROOM_ID_ALIASES.get(rid, rid)] = x
     for rid, ref in ref_rooms.items():
         pred = pred_rooms.get(rid, {})
         add(f"room.{rid}.area_m2", ref.get("area_m2"), pred.get("area_m2"),

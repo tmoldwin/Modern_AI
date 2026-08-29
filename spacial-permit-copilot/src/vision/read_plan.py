@@ -50,6 +50,36 @@ USER_PROMPT = """Read this floor plan and return JSON with this shape:
 
 Use the labels on the drawing (D1, D2, D3, O1, W1, W2, W3). Include all five rooms."""
 
+GENERIC_USER_PROMPT = """Read this floor plan image and return JSON with this shape:
+{
+  "source_file": "<filename>",
+  "plan_type": "apartment|house|multi_unit|unknown",
+  "rooms": [{"label": "...", "type": "bedroom|living|kitchen|bathroom|hall|other"}],
+  "openings": [{"kind": "door|window|opening", "label": "...", "width_mm": null, "notes": "..."}],
+  "dimensions_noted": [{"what": "...", "value": "..."}],
+  "missing_or_unclear": ["..."]
+}
+
+Extract ONLY what is visible or labeled. Use null when not shown. Return ONLY valid JSON."""
+
+
+ROOM_ID_ALIASES = {"bath": "bathroom", "hallway": "hall", "wc": "bathroom"}
+
+
+def normalize_facts(facts: dict) -> dict:
+    out = json.loads(json.dumps(facts))
+    for room in out.get("rooms") or []:
+        rid = room.get("id") or room.get("label")
+        if rid in ROOM_ID_ALIASES:
+            room["id"] = ROOM_ID_ALIASES[rid]
+        elif "id" not in room and room.get("label"):
+            room["id"] = str(room["label"]).lower().replace(" ", "_")
+    return out
+
+
+def _is_unit_a(image_path: Path) -> bool:
+    return "unit_a" in image_path.stem.lower()
+
 
 def load_dotenv() -> None:
     path = ROOT / ".env"
@@ -149,10 +179,19 @@ class PlanReader:
             self.model.to(self.device)
         self.model.eval()
 
-    def read(self, image_path: Path, max_new_tokens: int = 1024) -> dict:
+    def read(
+        self,
+        image_path: Path,
+        max_new_tokens: int = 1024,
+        *,
+        generic: bool | None = None,
+    ) -> tuple[dict, str]:
         import torch
 
         image_path = Path(image_path)
+        if generic is None:
+            generic = not _is_unit_a(image_path)
+        user_prompt = GENERIC_USER_PROMPT if generic else USER_PROMPT
         messages = [
             {
                 "role": "user",
@@ -160,7 +199,7 @@ class PlanReader:
                     {"type": "image", "image": str(image_path.resolve())},
                     {
                         "type": "text",
-                        "text": SYSTEM_PROMPT + "\n\n" + USER_PROMPT,
+                        "text": SYSTEM_PROMPT + "\n\n" + user_prompt,
                     },
                 ],
             },
@@ -189,7 +228,7 @@ class PlanReader:
             trimmed, skip_special_tokens=True, clean_up_tokenization_spaces=False
         )[0]
         try:
-            return parse_json(raw), raw
+            return normalize_facts(parse_json(raw)), raw
         except (json.JSONDecodeError, ValueError) as exc:
             dump = ROOT / "data" / "eval" / "vision_raw.txt"
             dump.write_text(raw, encoding="utf-8")

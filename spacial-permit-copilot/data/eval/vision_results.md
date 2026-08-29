@@ -11,7 +11,7 @@
 | `room.bedroom.area_m2` | 13.12 | 13.12 | yes |
 | `room.living.area_m2` | 19.68 | 19.68 | yes |
 | `room.kitchen.area_m2` | 11.52 | 11.52 | yes |
-| `room.bathroom.area_m2` | 4.32 | null | **no** |
+| `room.bathroom.area_m2` | 4.32 | 11.52 | **no** |
 | `room.hall.area_m2` | 3.36 | null | **no** |
 | `door.D1.clear_width_mm` | 700 | 700 | yes |
 | `door.D2.clear_width_mm` | 800 | 800 | yes |
@@ -31,7 +31,7 @@
 
 **Misses (2):**
 
-- `room.bathroom.area_m2`: expected 4.32, got None
+- `room.bathroom.area_m2`: expected 4.32, got 11.52
 - `room.hall.area_m2`: expected 3.36, got None
 
 ## Raw model output

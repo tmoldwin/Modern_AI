@@ -228,7 +228,7 @@ Not the same as **AUC** (which scores ranking across thresholds). F1 is “fill-
 | --- | --- |
 | `src/vision/read_plan.py` — VLM reads PNG | **Done** (local, GPU) |
 | `src/eval/vision_eval.py` — score vs `unit_a_facts.json` | **Done** |
-| Agent tools (`read_plan`, …) | **Missing** |
+| Agent tools (`read_plan`, …) | **Done** (`src/agent/tools.py`) |
 
 Model: `Qwen/Qwen2.5-VL-3B-Instruct` on RTX 5060 (~90s per read). If the shell has `CUDA_VISIBLE_DEVICES=-1`, the GPU is hidden — run `Remove-Item Env:CUDA_VISIBLE_DEVICES` first.
 
@@ -256,7 +256,7 @@ python spacial-permit-copilot\src\eval\vision_eval.py --from-raw   # re-score ca
 | Generate (Qwen 3B + RAG) | verdict vs reference answers | **12/12** |
 | NER (DistilBERT) | held-out entity F1 | **0.97** (n=102) |
 | Vision (Qwen2.5-VL-3B) | Unit A field match | **20/22** (91%) |
-| Agent / CLI | — | not built |
+| Agent / CLI | wired pipeline | **Done** (`src/agent/cli.py`) |
 
 ---
 
@@ -276,6 +276,10 @@ python spacial-permit-copilot\src\eval\ner_panel.py
 # Vision
 python spacial-permit-copilot\src\vision\read_plan.py
 python spacial-permit-copilot\src\eval\vision_eval.py
+python spacial-permit-copilot\src\eval\vision_probe.py
+
+# Agent (vision → NER → RAG → review)
+python spacial-permit-copilot\src\agent\cli.py --question "Does the unit exit door meet minimum clear width?"
 
 # Local chat (GPU if available)
 python spacial-permit-copilot\src\rag\chat_web.py
@@ -296,6 +300,7 @@ Config: `spacial-permit-copilot/.env` — `REVIEWER=local`, `LOCAL_MODEL=Qwen/Qw
 | LLM answers | `data/eval/review_results.md` |
 | NER fine-tune curves | `data/eval/ner_train_panel.md` |
 | NER mistakes | `data/eval/ner_f1_results.md` |
+| Vision probe (all plans) | `data/eval/vision_probe.md` |
 | Vision read vs reference | `data/eval/vision_results.md` |
 | Architecture plan | `PLAN.md` |
 
@@ -303,5 +308,4 @@ Config: `spacial-permit-copilot/.env` — `REVIEWER=local`, `LOCAL_MODEL=Qwen/Qw
 
 ## What's next (in order)
 
-1. **LangChain agent** — wire retrieve + read_plan + extract + cite
-2. **CLI + README** — demo two questions end-to-end for interview
+1. **CLI + README** — demo two questions end-to-end for interview

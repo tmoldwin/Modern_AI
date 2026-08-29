@@ -243,14 +243,16 @@ def compact_facts(facts: dict) -> str:
         lines.append(f"{d['id']} {d['role']} clear_width={d['clear_width_mm']}mm")
     for w in facts["windows"]:
         if w.get("noted_on_drawing"):
+            sill = w.get("sill_height_mm")
+            sill_part = f" sill={sill}mm" if sill is not None else ""
             lines.append(
                 f"{w['id']} room={w['room']} {w['width_mm']}x{w['height_mm']}mm "
-                f"clear={w['clear_opening_m2']}m2 sill={w['sill_height_mm']}mm "
-                f"role={w['role']}"
+                f"clear={w['clear_opening_m2']}m2{sill_part} "
+                f"role={w.get('role', '?')}"
             )
         else:
             lines.append(
-                f"{w['id']} room={w['room']} size_not_on_drawing role={w['role']}"
+                f"{w['id']} room={w['room']} size_not_on_drawing role={w.get('role', '?')}"
             )
     for r in facts["rooms"]:
         # Include width — needed for hall-width questions (G09).

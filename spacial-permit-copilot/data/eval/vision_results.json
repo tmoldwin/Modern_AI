@@ -245,7 +245,7 @@
     {
       "field": "room.bathroom.area_m2",
       "expected": 4.32,
-      "predicted": null,
+      "predicted": 11.52,
       "ok": false
     },
     {
