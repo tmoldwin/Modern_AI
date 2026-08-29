@@ -1,0 +1,2631 @@
+{
+  "n": 102,
+  "items": [
+    {
+      "id": "H001",
+      "text": "Clear width at the unit exit is 720 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "720 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H002",
+      "text": "Door into the bedroom is 720 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "720 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H003",
+      "text": "Bathroom leaf is 720 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "720 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H004",
+      "text": "Opening from the hall toward the kitchen is 720 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "720 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H005",
+      "text": "Field measure recorded 720 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "720 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H006",
+      "text": "Clear width at the unit exit is 760 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "760 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H007",
+      "text": "Door into the bedroom is 760 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "760 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H008",
+      "text": "Bathroom leaf is 760 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "760 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H009",
+      "text": "Opening from the hall toward the kitchen is 760 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "760 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H010",
+      "text": "Field measure recorded 760 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "760 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H011",
+      "text": "Clear width at the unit exit is 820 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "820 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H012",
+      "text": "Door into the bedroom is 820 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "820 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H013",
+      "text": "Bathroom leaf is 820 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "820 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H014",
+      "text": "Opening from the hall toward the kitchen is 820 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "820 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H015",
+      "text": "Field measure recorded 820 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "820 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H016",
+      "text": "Clear width at the unit exit is 830 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "830 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H017",
+      "text": "Door into the bedroom is 830 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "830 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H018",
+      "text": "Bathroom leaf is 830 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "830 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H019",
+      "text": "Opening from the hall toward the kitchen is 830 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "830 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H020",
+      "text": "Field measure recorded 830 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "830 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H021",
+      "text": "Clear width at the unit exit is 870 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "870 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H022",
+      "text": "Door into the bedroom is 870 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "870 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H023",
+      "text": "Bathroom leaf is 870 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "870 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H024",
+      "text": "Opening from the hall toward the kitchen is 870 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "870 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H025",
+      "text": "Field measure recorded 870 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "870 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H026",
+      "text": "Clear width at the unit exit is 920 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "920 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H027",
+      "text": "Door into the bedroom is 920 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "920 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H028",
+      "text": "Bathroom leaf is 920 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "920 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H029",
+      "text": "Opening from the hall toward the kitchen is 920 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "920 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H030",
+      "text": "Field measure recorded 920 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "920 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H031",
+      "text": "Clear width at the unit exit is 1050 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "1050 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H032",
+      "text": "Door into the bedroom is 1050 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "1050 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H033",
+      "text": "Bathroom leaf is 1050 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "1050 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H034",
+      "text": "Opening from the hall toward the kitchen is 1050 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "1050 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H035",
+      "text": "Field measure recorded 1050 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "1050 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H036",
+      "text": "Clear width at the unit exit is 1150 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "1150 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H037",
+      "text": "Door into the bedroom is 1150 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "1150 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H038",
+      "text": "Bathroom leaf is 1150 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "1150 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H039",
+      "text": "Opening from the hall toward the kitchen is 1150 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "1150 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H040",
+      "text": "Field measure recorded 1150 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "1150 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H041",
+      "text": "Clear width at the unit exit is 1250 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "1250 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H042",
+      "text": "Door into the bedroom is 1250 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "1250 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H043",
+      "text": "Bathroom leaf is 1250 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "1250 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H044",
+      "text": "Opening from the hall toward the kitchen is 1250 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "1250 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H045",
+      "text": "Field measure recorded 1250 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "1250 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H046",
+      "text": "Clear width at the unit exit is 1350 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "1350 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H047",
+      "text": "Door into the bedroom is 1350 mm in the clear .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "1350 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H048",
+      "text": "Bathroom leaf is 1350 mm wide .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "1350 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H049",
+      "text": "Opening from the hall toward the kitchen is 1350 mm .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "1350 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H050",
+      "text": "Field measure recorded 1350 mm at D1 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "1350 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "door"
+        }
+      ]
+    },
+    {
+      "id": "H051",
+      "text": "Escape sash area equals 0.55 m2 in the bedroom .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "0.55 m2",
+          "label": "WINDOW",
+          "entity_id": "W1"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "H052",
+      "text": "Escape sash area equals 0.58 m2 in the bedroom .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "0.58 m2",
+          "label": "WINDOW",
+          "entity_id": "W1"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "H053",
+      "text": "Escape sash area equals 0.70 m2 in the bedroom .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "0.70 m2",
+          "label": "WINDOW",
+          "entity_id": "W1"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "H054",
+      "text": "Escape sash area equals 0.82 m2 in the bedroom .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "0.82 m2",
+          "label": "WINDOW",
+          "entity_id": "W1"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "H055",
+      "text": "Escape sash area equals 1.05 m2 in the bedroom .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "1.05 m2",
+          "label": "WINDOW",
+          "entity_id": "W1"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "H056",
+      "text": "Bedroom sash listed as 1500 x 1100 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "1500 x 1100 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H057",
+      "text": "Living daylight glass is 1500 x 1100 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        },
+        {
+          "text": "1500 x 1100 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H058",
+      "text": "Bedroom sash listed as 850 x 650 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "850 x 650 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H059",
+      "text": "Living daylight glass is 850 x 650 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        },
+        {
+          "text": "850 x 650 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H060",
+      "text": "Bedroom sash listed as 2000 x 1300 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "2000 x 1300 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H061",
+      "text": "Living daylight glass is 2000 x 1300 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        },
+        {
+          "text": "2000 x 1300 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H062",
+      "text": "Bedroom sash listed as 750 x 800 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "750 x 800 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H063",
+      "text": "Living daylight glass is 750 x 800 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        },
+        {
+          "text": "750 x 800 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H064",
+      "text": "Bedroom sash listed as 1100 x 900 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "1100 x 900 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H065",
+      "text": "Living daylight glass is 1100 x 900 mm .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        },
+        {
+          "text": "1100 x 900 mm",
+          "label": "WINDOW",
+          "entity_id": "W"
+        }
+      ]
+    },
+    {
+      "id": "H066",
+      "text": "14.40 m2 of bedroom counts toward occupant load .",
+      "ner_tags": [
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "14.40 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "H067",
+      "text": "Inspector sheet : bedroom area 14.40 m2 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "14.40 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "H068",
+      "text": "20.00 m2 of living counts toward occupant load .",
+      "ner_tags": [
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "20.00 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "living"
+        },
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        }
+      ]
+    },
+    {
+      "id": "H069",
+      "text": "Inspector sheet : living area 20.00 m2 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        },
+        {
+          "text": "20.00 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "living"
+        }
+      ]
+    },
+    {
+      "id": "H070",
+      "text": "10.80 m2 of kitchen counts toward occupant load .",
+      "ner_tags": [
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "10.80 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        }
+      ]
+    },
+    {
+      "id": "H071",
+      "text": "Inspector sheet : kitchen area 10.80 m2 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "10.80 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "kitchen"
+        }
+      ]
+    },
+    {
+      "id": "H072",
+      "text": "2.80 m2 of hall counts toward occupant load .",
+      "ner_tags": [
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "2.80 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "hall"
+        },
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        }
+      ]
+    },
+    {
+      "id": "H073",
+      "text": "Inspector sheet : hall area 2.80 m2 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "2.80 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "hall"
+        }
+      ]
+    },
+    {
+      "id": "H074",
+      "text": "5.10 m2 of bathroom counts toward occupant load .",
+      "ner_tags": [
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "5.10 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        }
+      ]
+    },
+    {
+      "id": "H075",
+      "text": "Inspector sheet : bathroom area 5.10 m2 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "5.10 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "bathroom"
+        }
+      ]
+    },
+    {
+      "id": "H076",
+      "text": "22.50 m2 of living counts toward occupant load .",
+      "ner_tags": [
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "22.50 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "living"
+        },
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        }
+      ]
+    },
+    {
+      "id": "H077",
+      "text": "Inspector sheet : living area 22.50 m2 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        },
+        {
+          "text": "22.50 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "living"
+        }
+      ]
+    },
+    {
+      "id": "H078",
+      "text": "Sheet states occupant load 3 persons .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "3 persons",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "unit"
+        }
+      ]
+    },
+    {
+      "id": "H079",
+      "text": "Sheet states occupant load 5 persons .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "5 persons",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "unit"
+        }
+      ]
+    },
+    {
+      "id": "H080",
+      "text": "Sheet states occupant load 7 persons .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "7 persons",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "unit"
+        }
+      ]
+    },
+    {
+      "id": "H081",
+      "text": "Sheet states occupant load 9 persons .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "9 persons",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "unit"
+        }
+      ]
+    },
+    {
+      "id": "H082",
+      "text": "Sheet states occupant load 12 persons .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "12 persons",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "unit"
+        }
+      ]
+    },
+    {
+      "id": "H083",
+      "text": "Sheet states occupant load 14 persons .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "14 persons",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "unit"
+        }
+      ]
+    },
+    {
+      "id": "H084",
+      "text": "Occupancy group R-2 on storey 4 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "B-OCCUPANCY",
+        "O",
+        "B-OCCUPANCY",
+        "I-OCCUPANCY",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "R-2",
+          "label": "OCCUPANCY",
+          "entity_id": "unit"
+        },
+        {
+          "text": "storey 4",
+          "label": "OCCUPANCY",
+          "entity_id": "unit"
+        }
+      ]
+    },
+    {
+      "id": "H085",
+      "text": "Occupancy group R-2 on storey 5 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "B-OCCUPANCY",
+        "O",
+        "B-OCCUPANCY",
+        "I-OCCUPANCY",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "R-2",
+          "label": "OCCUPANCY",
+          "entity_id": "unit"
+        },
+        {
+          "text": "storey 5",
+          "label": "OCCUPANCY",
+          "entity_id": "unit"
+        }
+      ]
+    },
+    {
+      "id": "H086",
+      "text": "Occupancy group R-2 on storey 6 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "B-OCCUPANCY",
+        "O",
+        "B-OCCUPANCY",
+        "I-OCCUPANCY",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "R-2",
+          "label": "OCCUPANCY",
+          "entity_id": "unit"
+        },
+        {
+          "text": "storey 6",
+          "label": "OCCUPANCY",
+          "entity_id": "unit"
+        }
+      ]
+    },
+    {
+      "id": "H087",
+      "text": "Fire-resistance period is 45 min .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-FIRE_RATING",
+        "I-FIRE_RATING",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "45 min",
+          "label": "FIRE_RATING",
+          "entity_id": "wall"
+        }
+      ]
+    },
+    {
+      "id": "H088",
+      "text": "Fire-resistance period is 120 min .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-FIRE_RATING",
+        "I-FIRE_RATING",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "120 min",
+          "label": "FIRE_RATING",
+          "entity_id": "wall"
+        }
+      ]
+    },
+    {
+      "id": "H089",
+      "text": "Fire-resistance period is 2 hour .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-FIRE_RATING",
+        "I-FIRE_RATING",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "2 hour",
+          "label": "FIRE_RATING",
+          "entity_id": "wall"
+        }
+      ]
+    },
+    {
+      "id": "H090",
+      "text": "Fire-resistance period is 15 min .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-FIRE_RATING",
+        "I-FIRE_RATING",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "15 min",
+          "label": "FIRE_RATING",
+          "entity_id": "wall"
+        }
+      ]
+    },
+    {
+      "id": "H091",
+      "text": "Bathroom window marked SIZE NOT NOTED on this sheet .",
+      "ner_tags": [
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        },
+        {
+          "text": "SIZE NOT NOTED",
+          "label": "WINDOW",
+          "entity_id": "W3"
+        }
+      ]
+    },
+    {
+      "id": "H092",
+      "text": "Revision cloud : SIZE NOT NOTED at W3 .",
+      "ner_tags": [
+        "O",
+        "O",
+        "O",
+        "B-WINDOW",
+        "I-WINDOW",
+        "I-WINDOW",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "SIZE NOT NOTED",
+          "label": "WINDOW",
+          "entity_id": "W3"
+        }
+      ]
+    },
+    {
+      "id": "H093",
+      "text": "Private hall measures 1.10 m between walls .",
+      "ner_tags": [
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "1.10 m",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "hall"
+        }
+      ]
+    },
+    {
+      "id": "H094",
+      "text": "Private hall measures 1.25 m between walls .",
+      "ner_tags": [
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "1.25 m",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "hall"
+        }
+      ]
+    },
+    {
+      "id": "H095",
+      "text": "Private hall measures 1.35 m between walls .",
+      "ner_tags": [
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "1.35 m",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "hall"
+        }
+      ]
+    },
+    {
+      "id": "H096",
+      "text": "Private hall measures 1.60 m between walls .",
+      "ner_tags": [
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "1.60 m",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "hall"
+        }
+      ]
+    },
+    {
+      "id": "H097",
+      "text": "The bedroom is labeled on the plan .",
+      "ner_tags": [
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "H098",
+      "text": "The living is labeled on the plan .",
+      "ner_tags": [
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "living",
+          "label": "ROOM_TYPE",
+          "entity_id": "living"
+        }
+      ]
+    },
+    {
+      "id": "H099",
+      "text": "The kitchen is labeled on the plan .",
+      "ner_tags": [
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "kitchen",
+          "label": "ROOM_TYPE",
+          "entity_id": "kitchen"
+        }
+      ]
+    },
+    {
+      "id": "H100",
+      "text": "The bathroom is labeled on the plan .",
+      "ner_tags": [
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bathroom"
+        }
+      ]
+    },
+    {
+      "id": "H101",
+      "text": "The hall is labeled on the plan .",
+      "ner_tags": [
+        "O",
+        "B-ROOM_TYPE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        }
+      ]
+    },
+    {
+      "id": "H102",
+      "text": "R-2 unit , storey 4 , occupant load 9 persons , hall 1.25 m .",
+      "ner_tags": [
+        "B-OCCUPANCY",
+        "O",
+        "O",
+        "B-OCCUPANCY",
+        "I-OCCUPANCY",
+        "O",
+        "O",
+        "O",
+        "B-OCCUPANCY_LOAD",
+        "I-OCCUPANCY_LOAD",
+        "O",
+        "B-ROOM_TYPE",
+        "B-EGRESS_WIDTH",
+        "I-EGRESS_WIDTH",
+        "O"
+      ],
+      "spans": [
+        {
+          "text": "R-2",
+          "label": "OCCUPANCY",
+          "entity_id": "unit"
+        },
+        {
+          "text": "storey 4",
+          "label": "OCCUPANCY",
+          "entity_id": "unit"
+        },
+        {
+          "text": "9 persons",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "unit"
+        },
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "entity_id": "hall"
+        },
+        {
+          "text": "1.25 m",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "hall"
+        }
+      ]
+    }
+  ]
+}

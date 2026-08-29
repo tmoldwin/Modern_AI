@@ -79,7 +79,7 @@ def _templates() -> list[tuple[str, list[dict]]]:
     rooms = ["bedroom", "living", "kitchen", "bathroom", "hall"]
     out: list[tuple[str, list[dict]]] = []
 
-    widths = [700, 750, 800, 810, 850, 900, 1000, 1100, 1200, 1400]
+    widths = [650, 680, 700, 750, 780, 800, 810, 850, 880, 900, 950, 1000, 1100, 1200, 1300, 1400]
     door_rows = [
         ("The unit exit door D1 has clear width {w} mm.", "D1", []),
         (
@@ -262,6 +262,169 @@ def build_train_examples(seed: int = 7) -> list[dict]:
             continue
         examples.append(tagged)
     return examples
+
+
+def _compile_pairs(pairs: list[tuple[str, list[dict]]], id_prefix: str) -> list[dict]:
+    examples = []
+    n = 0
+    for text, spans in pairs:
+        tagged = tag_sentence(text, spans)
+        if tagged is None or all(t == "O" for t in tagged["ner_tags"]):
+            continue
+        n += 1
+        tagged["id"] = f"{id_prefix}{n:03d}"
+        tagged["gold_spans"] = [{**s, "text": normalize_span_text(s["text"])} for s in spans]
+        examples.append(tagged)
+    return examples
+
+
+def _heldout_pairs() -> list[tuple[str, list[dict]]]:
+    """Phrasing and numbers kept off the train templates so this is a realer check."""
+    pairs: list[tuple[str, list[dict]]] = []
+    rooms = ["bedroom", "living", "kitchen", "bathroom", "hall"]
+    widths = [720, 760, 820, 830, 870, 920, 1050, 1150, 1250, 1350]
+
+    for w in widths:
+        wspan = {"text": f"{w} mm", "label": "EGRESS_WIDTH", "entity_id": "door"}
+        pairs.append((f"Clear width at the unit exit is {w} mm.", [wspan]))
+        pairs.append(
+            (
+                f"Door into the bedroom is {w} mm in the clear.",
+                [{"text": "bedroom", "label": "ROOM_TYPE", "entity_id": "bedroom"}, wspan],
+            )
+        )
+        pairs.append(
+            (
+                f"Bathroom leaf is {w} mm wide.",
+                [{"text": "bathroom", "label": "ROOM_TYPE", "entity_id": "bathroom"}, wspan],
+            )
+        )
+        pairs.append(
+            (
+                f"Opening from the hall toward the kitchen is {w} mm.",
+                [
+                    {"text": "hall", "label": "ROOM_TYPE", "entity_id": "hall"},
+                    {"text": "kitchen", "label": "ROOM_TYPE", "entity_id": "kitchen"},
+                    wspan,
+                ],
+            )
+        )
+        pairs.append((f"Field measure recorded {w} mm at D1.", [wspan]))
+
+    for a in ["0.55", "0.58", "0.70", "0.82", "1.05"]:
+        pairs.append(
+            (
+                f"Escape sash area equals {a} m2 in the bedroom.",
+                [
+                    {"text": f"{a} m2", "label": "WINDOW", "entity_id": "W1"},
+                    {"text": "bedroom", "label": "ROOM_TYPE", "entity_id": "bedroom"},
+                ],
+            )
+        )
+
+    for ww, hh in [(1500, 1100), (850, 650), (2000, 1300), (750, 800), (1100, 900)]:
+        dim = {"text": f"{ww} x {hh} mm", "label": "WINDOW", "entity_id": "W"}
+        pairs.append(
+            (
+                f"Bedroom sash listed as {ww} x {hh} mm.",
+                [{"text": "bedroom", "label": "ROOM_TYPE", "entity_id": "bedroom"}, dim],
+            )
+        )
+        pairs.append(
+            (
+                f"Living daylight glass is {ww} x {hh} mm.",
+                [{"text": "living", "label": "ROOM_TYPE", "entity_id": "living"}, dim],
+            )
+        )
+
+    for room, a in [
+        ("bedroom", "14.40"),
+        ("living", "20.00"),
+        ("kitchen", "10.80"),
+        ("hall", "2.80"),
+        ("bathroom", "5.10"),
+        ("living", "22.50"),
+    ]:
+        asp = {"text": f"{a} m2", "label": "OCCUPANCY_LOAD", "entity_id": room}
+        rspan = {"text": room, "label": "ROOM_TYPE", "entity_id": room}
+        pairs.append((f"{a} m2 of {room} counts toward occupant load.", [asp, rspan]))
+        pairs.append((f"Inspector sheet: {room} area {a} m2.", [rspan, asp]))
+
+    for n in [3, 5, 7, 9, 12, 14]:
+        pairs.append(
+            (
+                f"Sheet states occupant load {n} persons.",
+                [{"text": f"{n} persons", "label": "OCCUPANCY_LOAD", "entity_id": "unit"}],
+            )
+        )
+
+    for storey in [4, 5, 6]:
+        pairs.append(
+            (
+                f"Occupancy group R-2 on storey {storey}.",
+                [
+                    {"text": "R-2", "label": "OCCUPANCY", "entity_id": "unit"},
+                    {"text": f"storey {storey}", "label": "OCCUPANCY", "entity_id": "unit"},
+                ],
+            )
+        )
+
+    for rating in ["45 min", "120 min", "2 hour", "15 min"]:
+        pairs.append(
+            (
+                f"Fire-resistance period is {rating}.",
+                [{"text": rating, "label": "FIRE_RATING", "entity_id": "wall"}],
+            )
+        )
+
+    pairs += [
+        (
+            "Bathroom window marked SIZE NOT NOTED on this sheet.",
+            [
+                {"text": "bathroom", "label": "ROOM_TYPE", "entity_id": "bathroom"},
+                {"text": "SIZE NOT NOTED", "label": "WINDOW", "entity_id": "W3"},
+            ],
+        ),
+        (
+            "Revision cloud: SIZE NOT NOTED at W3.",
+            [{"text": "SIZE NOT NOTED", "label": "WINDOW", "entity_id": "W3"}],
+        ),
+    ]
+
+    for m in ["1.10", "1.25", "1.35", "1.60"]:
+        pairs.append(
+            (
+                f"Private hall measures {m} m between walls.",
+                [
+                    {"text": "hall", "label": "ROOM_TYPE", "entity_id": "hall"},
+                    {"text": f"{m} m", "label": "EGRESS_WIDTH", "entity_id": "hall"},
+                ],
+            )
+        )
+
+    for room in rooms:
+        pairs.append(
+            (f"The {room} is labeled on the plan.", [{"text": room, "label": "ROOM_TYPE", "entity_id": room}])
+        )
+
+    pairs.append(
+        (
+            "R-2 unit, storey 4, occupant load 9 persons, hall 1.25 m.",
+            [
+                {"text": "R-2", "label": "OCCUPANCY", "entity_id": "unit"},
+                {"text": "storey 4", "label": "OCCUPANCY", "entity_id": "unit"},
+                {"text": "9 persons", "label": "OCCUPANCY_LOAD", "entity_id": "unit"},
+                {"text": "hall", "label": "ROOM_TYPE", "entity_id": "hall"},
+                {"text": "1.25 m", "label": "EGRESS_WIDTH", "entity_id": "hall"},
+            ],
+        )
+    )
+    return pairs
+
+
+def build_heldout_eval_examples() -> list[dict]:
+    """Held-out NER eval: different wording and numbers than train."""
+    return _compile_pairs(_heldout_pairs(), "H")
 
 
 def build_eval_from_golden(golden_path: Path) -> list[dict]:

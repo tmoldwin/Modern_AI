@@ -21,8 +21,8 @@ from src import (
     NER_PANEL_MD_PATH,
     NER_TRAIN_JSON_PATH,
 )
-from src.eval.ner_f1 import f1, match_entities
-from src.finetune.data import build_eval_from_golden
+from src.eval.ner_f1 import match_entities, score_examples
+from src.finetune.data import build_eval_from_golden, build_heldout_eval_examples
 from src.finetune.labels import ENTITY_TYPES, LABELS
 from src.finetune.predict import AecNer
 
@@ -31,16 +31,13 @@ GLOSSARY = """
 
 | Term | Meaning |
 | --- | --- |
-| **Test set file** | `data/eval/golden.json` — the filename is legacy; it holds the 12 reference questions, pass/fail answers, and entity spans we score against. |
-| **Reference answer** | What we **know is correct** because a human wrote it in the test set. Same idea as an answer key. |
-| **Expected** | Same as reference — the tags/entities the model **should** produce. |
+| **Held-out eval** | Extra tagged sentences with **different wording and numbers** than train. This is the serious score. |
+| **Unit A fixture** | The original 12 plan-notes captions from the compliance test file. Easy / in-domain check. |
+| **Expected** | Tags/entities the model **should** produce (answer key). |
 | **Predicted** | What the **model actually** tagged. |
-| **CORRECT** | Every expected entity matched; no extra junk. |
-| **PARTIAL** | Some expected entities matched; some missed or extra. |
-| **WRONG** | No expected entity matched correctly. |
-| **Test set** | 12 questions (G01–G12) with reference pass/fail answers and reference entity spans. |
-| **Eval sentence** | Short plan-notes text we feed the NER model. It lists the reference spans only — not the question. |
-| **TP / FP / FN** | True positive / false positive / false negative **entity** counts (not tokens). |
+| **CORRECT / PARTIAL / WRONG** | All expected entities match / some match / none match. |
+| **Token accuracy** | Word-tag match rate. Inflated by easy `O` words — not the headline. |
+| **TP / FP / FN** | True positive / false positive / false negative **entity** counts. |
 """.strip()
 
 
@@ -89,13 +86,41 @@ def _verdict(tp: int, fp: int, fn: int) -> str:
     return "WRONG"
 
 
+def _detail_block(ex: dict, ner: AecNer, extra_lines: list[str] | None = None) -> list[str]:
+    tokens = ex["tokens"]
+    expected_tags = ex["ner_tags"]
+    _, predicted_tags = ner.predict_word_tags(ex["text"])
+    if len(predicted_tags) < len(tokens):
+        predicted_tags = predicted_tags + ["O"] * (len(tokens) - len(predicted_tags))
+    predicted_tags = predicted_tags[: len(tokens)]
+    expected_ent = ex.get("gold_spans") or []
+    predicted_ent = ner.predict(ex["text"])
+    t, f_p, f_n = match_entities(predicted_ent, expected_ent)
+    lines = [
+        f"### {ex.get('id', '?')} — {_verdict(t, f_p, f_n)}",
+        "",
+    ]
+    if extra_lines:
+        lines += extra_lines
+    lines += [
+        f"> {ex['text']}",
+        "",
+    ]
+    lines += _entity_table(expected_ent, "Expected entities")
+    lines += _entity_table(predicted_ent, "Predicted entities")
+    lines += _token_table(tokens, expected_tags, predicted_tags)
+    lines += ["---", ""]
+    return lines
+
+
 def write_panel() -> dict:
     if not NER_MODEL_DIR.exists():
         raise SystemExit(f"No model at {NER_MODEL_DIR}. Run: python src/finetune/train_ner.py")
 
     test_set = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
     ref_by_id = {item["id"]: item for item in test_set["items"]}
-    eval_ex = build_eval_from_golden(GOLDEN_PATH)
+    fixture_ex = build_eval_from_golden(GOLDEN_PATH)
+    heldout_ex = build_heldout_eval_examples()
     train_preview = (
         json.loads(NER_TRAIN_JSON_PATH.read_text(encoding="utf-8"))
         if NER_TRAIN_JSON_PATH.exists()
@@ -103,62 +128,15 @@ def write_panel() -> dict:
     )
 
     ner = AecNer(NER_MODEL_DIR)
-    rows = []
-    tp = fp = fn = 0
-
-    for ex in eval_ex:
-        gid = ex["id"]
-        ref_item = ref_by_id[gid]
-        tokens = ex["tokens"]
-        expected_tags = ex["ner_tags"]
-        _, predicted_tags = ner.predict_word_tags(ex["text"])
-        if len(predicted_tags) < len(tokens):
-            predicted_tags = predicted_tags + ["O"] * (len(tokens) - len(predicted_tags))
-        predicted_tags = predicted_tags[: len(tokens)]
-
-        expected_ent = ex.get("gold_spans") or []
-        predicted_ent = ner.predict(ex["text"])
-        t, f_p, f_n = match_entities(predicted_ent, expected_ent)
-        tp += t
-        fp += f_p
-        fn += f_n
-
-        token_ok = sum(1 for e, p in zip(expected_tags, predicted_tags) if e == p)
-        token_total = len(expected_tags)
-
-        rows.append(
-            {
-                "id": gid,
-                "question": ref_item["question"],
-                "reference_verdict": ref_item["verdict"],
-                "eval_sentence": ex["text"],
-                "tokens": tokens,
-                "expected_tags": expected_tags,
-                "predicted_tags": predicted_tags,
-                "expected_entities": expected_ent,
-                "predicted_entities": predicted_ent,
-                "entity_tp": t,
-                "entity_fp": f_p,
-                "entity_fn": f_n,
-                "entity_verdict": _verdict(t, f_p, f_n),
-                "token_accuracy": token_ok / token_total if token_total else 0.0,
-                "token_ok": token_ok,
-                "token_total": token_total,
-            }
-        )
-
-    score = f1(tp, fp, fn)
-    prec = tp / (tp + fp) if (tp + fp) else 0.0
-    rec = tp / (tp + fn) if (tp + fn) else 0.0
-    n_correct = sum(1 for r in rows if r["entity_verdict"] == "CORRECT")
-    n_partial = sum(1 for r in rows if r["entity_verdict"] == "PARTIAL")
-    n_wrong = sum(1 for r in rows if r["entity_verdict"] == "WRONG")
+    heldout = score_examples(ner, heldout_ex)
+    fixture = score_examples(ner, fixture_ex)
+    held_by_id = {e["id"]: e for e in heldout_ex}
 
     lines = [
-        "# NER eval panel — Block 2 (Unit A)",
+        "# NER eval panel — Block 2",
         "",
-        "Full writeup for **named-entity recognition**: what we tag, how token labels "
-        "work, and all 12 test-set items with **reference (expected) vs predicted** entities.",
+        "Named-entity recognition: held-out eval (headline) plus the Unit A fixture. "
+        "Fine-tune curves live in `ner_train_panel.md`.",
         "",
         GLOSSARY,
         "",
@@ -169,30 +147,21 @@ def write_panel() -> dict:
         "NER reads **text about the plan** (not the PNG). It marks spans like "
         "`700 mm` → `EGRESS_WIDTH`, `bedroom` → `ROOM_TYPE`.",
         "",
-        "Downstream, those entities feed the agent/RAG. Today we still load "
-        "`unit_a_facts.json` directly; NER is the specialist extractor we are "
-        "training to replace hand-entered facts.",
+        "## Headline scores",
         "",
-        "## Is it token-by-token?",
+        "| Split | Sentences | Entity F1 | P | R | Correct / partial / wrong |",
+        "| --- | ---: | ---: | ---: | ---: | --- |",
+        f"| **Held-out** | {heldout['n']} | **{heldout['f1']:.3f}** | {heldout['precision']:.3f} | "
+        f"{heldout['recall']:.3f} | {heldout['n_correct']} / {heldout['n_partial']} / {heldout['n_wrong']} |",
+        f"| Unit A fixture | {fixture['n']} | {fixture['f1']:.3f} | {fixture['precision']:.3f} | "
+        f"{fixture['recall']:.3f} | {fixture['n_correct']} / {fixture['n_partial']} / {fixture['n_wrong']} |",
         "",
-        "**Yes — at the word level, with BIO tags.**",
+        f"**Model:** `distilbert-base-uncased` → `{NER_MODEL_DIR}`",
+        f"**Train:** {train_preview.get('n_train', '?')} sentences. "
+        f"Held-out uses different frames and numbers (`ner_heldout.json`).",
         "",
-        "| Piece | What it means |",
-        "| --- | --- |",
-        "| **Word** | Split on spaces: `700`, `mm`, `bedroom` |",
-        "| **B-*** | **B**eginning of an entity span |",
-        "| **I-*** | **I**nside the same span |",
-        "| **O** | **O**utside any entity |",
-        "",
-        "Example: `700 mm` as egress width → `700` = `B-EGRESS_WIDTH`, `mm` = `I-EGRESS_WIDTH`.",
-        "",
-        "**Under the hood:** DistilBERT tokenizes into **subwords**. The model predicts a "
-        "label per subword; we take the **first subword** of each word as the word tag.",
-        "",
-        f"**Model:** `distilbert-base-uncased` fine-tuned → `{NER_MODEL_DIR}`",
-        f"**Train:** {train_preview.get('n_train', '?')} synthetic sentences (`data/eval/ner_train_preview.json`)",
-        f"**Eval:** {len(eval_ex)} plan-notes captions from `data/eval/golden.json` (`extract_spans`). "
-        "The question is scored separately in RAG; it is not NER input.",
+        "Confusion matrix (expected type vs predicted type, held-out words): "
+        "see `ner_train_panel.md` / `ner_confusion.png`.",
         "",
         "## Entity labels",
         "",
@@ -213,161 +182,85 @@ def write_panel() -> dict:
         "",
         f"Full BIO label set ({len(LABELS)} tags): `{', '.join(LABELS[:5])}` …",
         "",
-        "## Scoring",
+        "## Held-out per label",
         "",
-        "We score **entities**, not individual tokens:",
-        "",
-        "- An entity counts as correct only if **text + label** both match the reference "
-        "(after normalizing m²→m2, spacing).",
-        "- **Precision** = correct predictions ÷ all predictions",
-        "- **Recall** = correct predictions ÷ all reference entities",
-        "- **F1** = harmonic mean of precision and recall",
-        "",
-        "Token accuracy per sentence is shown for debugging but is **not** the headline metric.",
-        "",
-        "---",
-        "",
-        "## Summary (all 12 test items)",
-        "",
-        "| Metric | Value |",
-        "| --- | --- |",
-        f"| Entity micro-F1 | **{score:.3f}** |",
-        f"| Precision | {prec:.3f} |",
-        f"| Recall | {rec:.3f} |",
-        f"| TP / FP / FN (entities) | {tp} / {fp} / {fn} |",
-        f"| Items CORRECT / PARTIAL / WRONG | {n_correct} / {n_partial} / {n_wrong} |",
-        "",
-        "| ID | Verdict | Expected entities | Predicted entities | TP FP FN | Token acc |",
-        "| --- | --- | ---: | ---: | --- | --- |",
+        "| Label | P | R | F1 | TP FP FN |",
+        "| --- | ---: | ---: | ---: | --- |",
     ]
-    for r in rows:
+    for lab, c in heldout["per_label"].items():
         lines.append(
-            f"| {r['id']} | **{r['entity_verdict']}** | {len(r['expected_entities'])} | "
-            f"{len(r['predicted_entities'])} | {r['entity_tp']} {r['entity_fp']} {r['entity_fn']} | "
-            f"{r['token_ok']}/{r['token_total']} ({r['token_accuracy']:.0%}) |"
+            f"| `{lab}` | {c['precision']:.2f} | {c['recall']:.2f} | {c['f1']:.2f} | "
+            f"{c['tp']} {c['fp']} {c['fn']} |"
         )
-
-    lines += ["", "---", "", "## Per-item detail", ""]
-
-    for r in rows:
-        lines += [
-            f"### {r['id']} — {r['entity_verdict']}",
-            "",
-            f"**Reference compliance answer** (pass/fail for this question, context only): `{r['reference_verdict']}`",
-            "",
-            f"**Question:** {r['question']}",
-            "",
-            "**Eval sentence** (plan notes only; question is not tagged):",
-            "",
-            f"> {r['eval_sentence']}",
-            "",
-        ]
-        lines += _entity_table(
-            [{**e, "entity_id": e.get("entity_id", "—")} for e in r["expected_entities"]],
-            "Expected entities (reference / answer key)",
-        )
-        lines += _entity_table(r["predicted_entities"], "Predicted entities (model output)")
-        lines += _token_table(r["tokens"], r["expected_tags"], r["predicted_tags"])
-
-        expected_keys = [(e["text"], e["label"]) for e in r["expected_entities"]]
-        predicted_keys = [(e["text"], e["label"]) for e in r["predicted_entities"]]
-        matched = []
-        expected_left = list(expected_keys)
-        for p in predicted_keys:
-            if p in expected_left:
-                matched.append(p)
-                expected_left.remove(p)
-        missed = expected_left
-        extra = [p for p in predicted_keys if p not in matched]
-
-        lines += ["**Entity match breakdown**", ""]
-        if matched:
-            lines.append("- Matched reference: " + ", ".join(f"`{t}`/{l}" for t, l in matched))
-        else:
-            lines.append("- Matched reference: (none)")
-        if missed:
-            lines.append("- Missed reference: " + ", ".join(f"`{t}`/{l}" for t, l in missed))
-        if extra:
-            lines.append("- Extra (not in reference): " + ", ".join(f"`{t}`/{l}" for t, l in extra))
-        lines += ["", "---", ""]
 
     lines += [
-        "## Common failure modes (this run)",
         "",
-        "| Pattern | Example |",
-        "| --- | --- |",
-        "| Span drops the unit | G02: `0.63 m2` predicted as `0.63` only |",
+        "## Held-out item list",
         "",
+        "| ID | Verdict | TP FP FN | Text |",
+        "| --- | --- | --- | --- |",
+    ]
+    for r in heldout["items"]:
+        snippet = r["text"][:80] + ("…" if len(r["text"]) > 80 else "")
+        lines.append(
+            f"| {r['id']} | **{r['verdict']}** | {r['tp']} {r['fp']} {r['fn']} | {snippet} |"
+        )
+
+    misses = [r for r in heldout["items"] if r["verdict"] != "CORRECT"]
+    lines += ["", "---", "", f"## Held-out misses ({len(misses)}) — token tables", ""]
+    if not misses:
+        lines += ["None.", ""]
+    for r in misses:
+        ex = held_by_id.get(r["id"])
+        if ex:
+            lines += _detail_block(ex, ner)
+
+    lines += ["---", "", "## Unit A fixture (12 captions)", ""]
+    for ex in fixture_ex:
+        ref = ref_by_id.get(ex["id"], {})
+        extra = [
+            f"**Question:** {ref.get('question', '')}",
+            "",
+            f"**Compliance answer (context only):** `{ref.get('verdict', '')}`",
+            "",
+        ]
+        lines += _detail_block(ex, ner, extra)
+
+    lines += [
         "## Files",
         "",
         "| File | Purpose |",
         "| --- | --- |",
-        "| `data/eval/golden.json` | Reference test set: questions, verdicts, `extract_spans` |",
-        "| `data/eval/ner_train_preview.json` | Synthetic train sentences + tags |",
+        "| `data/eval/ner_train_panel.md` | Fine-tune curves and epoch metrics |",
+        "| `data/eval/ner_heldout.json` | Held-out sentences + tags |",
+        "| `data/eval/golden.json` | Unit A questions + `extract_spans` |",
         "| `ner_model/` | Fine-tuned DistilBERT weights |",
         "| `data/eval/ner_eval_panel.md` | This document |",
-        "| `data/eval/ner_f1_results.json` | Machine-readable scores |",
         "",
         "## Commands",
         "",
         "```powershell",
         "python spacial-permit-copilot\\src\\finetune\\train_ner.py",
+        "python spacial-permit-copilot\\src\\eval\\ner_train_panel.py",
         "python spacial-permit-copilot\\src\\eval\\ner_panel.py",
         "python spacial-permit-copilot\\src\\eval\\ner_f1.py",
         "```",
         "",
     ]
 
-    payload = {
-        "f1": score,
-        "precision": prec,
-        "recall": rec,
-        "tp": tp,
-        "fp": fp,
-        "fn": fn,
-        "n_correct": n_correct,
-        "n_partial": n_partial,
-        "n_wrong": n_wrong,
-        "items": rows,
-    }
+    payload = {"heldout": heldout, "fixture": fixture}
     NER_PANEL_MD_PATH.write_text("\n".join(lines), encoding="utf-8")
     NER_PANEL_JSON_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    NER_F1_JSON_PATH.write_text(
-        json.dumps(
-            {
-                "f1": score,
-                "precision": prec,
-                "recall": rec,
-                "tp": tp,
-                "fp": fp,
-                "fn": fn,
-                "items": [
-                    {
-                        "id": r["id"],
-                        "text": r["eval_sentence"],
-                        "expected": r["expected_entities"],
-                        "predicted": r["predicted_entities"],
-                        "tp": r["entity_tp"],
-                        "fp": r["entity_fp"],
-                        "fn": r["entity_fn"],
-                    }
-                    for r in rows
-                ],
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+    NER_F1_JSON_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return payload
 
 
 def main() -> None:
     payload = write_panel()
+    h = payload["heldout"]
     print(
-        f"Entity micro-F1: {payload['f1']:.3f} "
-        f"({payload['n_correct']} correct, {payload['n_partial']} partial, "
-        f"{payload['n_wrong']} wrong)"
+        f"Held-out F1: {h['f1']:.3f} (n={h['n']}; "
+        f"{h['n_correct']} correct, {h['n_partial']} partial, {h['n_wrong']} wrong)"
     )
     print(f"Wrote {NER_PANEL_MD_PATH}")
 

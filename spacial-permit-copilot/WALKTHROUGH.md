@@ -123,7 +123,7 @@ From `src/finetune/labels.py`:
 
 | File | Contents |
 | --- | --- |
-| `data/eval/ner_train_preview.json` | Preview of **130** synthetic train sentences + tags |
+| `data/eval/ner_train_preview.json` | Preview of **160** synthetic train sentences + tags |
 | `src/finetune/data.py` | Code that **generates** those sentences from templates |
 | `data/eval/golden.json` → `extract_spans` | Reference entities per question (eval target) |
 
@@ -194,17 +194,19 @@ Full list: every `extract_spans` block in `data/eval/golden.json`.
 
 ### NER score (current)
 
-| Metric | Value | Report |
-| --- | --- | --- |
-| Entity micro-F1 | **0.97** | `data/eval/ner_f1_results.md` |
-| Precision | 0.97 | |
-| Recall | 0.97 | |
+| Split | Sentences | Entity F1 | Report |
+| --- | --- | --- | --- |
+| **Held-out** (different wording) | 102 | **0.97** | `data/eval/ner_f1_results.md` |
+| Unit A fixture | 12 | 0.97 | same |
 
-**What was wrong before:** the answer key skipped room names (`bathroom`, `hall`, `bedroom`); eval captions glued the question on, so tagging `bathroom` in the question counted as a miss; the same floor-area numbers were trained as both `WINDOW` and `OCCUPANCY_LOAD`. Remaining miss: G02 tags `0.63` and drops `m2`.
+Fine-tune curves (train vs held-out loss, F1 each epoch): `data/eval/ner_train_panel.md`. Best checkpoint was **epoch 6**; later epochs overfit.
+
+This is still synthetic text, not real drawings. It is a realer check than the 12 Unit A captions alone.
 
 Train: `python src/finetune/train_ner.py`  
 Eval: `python src/eval/ner_f1.py`  
-**Full panel (all 12 items, token tables):** `data/eval/ner_eval_panel.md` — run `python src/eval/ner_panel.py`
+**Fine-tune panel:** `data/eval/ner_train_panel.md`  
+**Eval panel:** `data/eval/ner_eval_panel.md`
 
 ---
 
@@ -238,7 +240,7 @@ The vision problem is: **PNG → same JSON as `unit_a_facts.json`**. NER never s
 | --- | --- | --- |
 | Retrieval (MiniLM) | recall@3 | **12/12** |
 | Generate (Qwen 3B + RAG) | verdict vs reference answers | **12/12** |
-| NER (DistilBERT) | entity F1 | **0.97** |
+| NER (DistilBERT) | held-out entity F1 | **0.97** (n=102) |
 | Vision | — | not built |
 | Agent / CLI | — | not built |
 
@@ -253,7 +255,9 @@ python spacial-permit-copilot\src\eval\review.py
 
 # NER
 python spacial-permit-copilot\src\finetune\train_ner.py
+python spacial-permit-copilot\src\eval\ner_train_panel.py
 python spacial-permit-copilot\src\eval\ner_f1.py
+python spacial-permit-copilot\src\eval\ner_panel.py
 
 # Local chat (GPU if available)
 python spacial-permit-copilot\src\rag\chat_web.py
@@ -272,6 +276,7 @@ Config: `spacial-permit-copilot/.env` — `REVIEWER=local`, `LOCAL_MODEL=Qwen/Qw
 | Plan numbers | `data/floor_plans/unit_a_facts.json` |
 | Retrieval hits | `data/eval/recall_results.md` |
 | LLM answers | `data/eval/review_results.md` |
+| NER fine-tune curves | `data/eval/ner_train_panel.md` |
 | NER mistakes | `data/eval/ner_f1_results.md` |
 | Architecture plan | `PLAN.md` |
 
@@ -279,7 +284,7 @@ Config: `spacial-permit-copilot/.env` — `REVIEWER=local`, `LOCAL_MODEL=Qwen/Qw
 
 ## What's next (in order)
 
-1. **Optional NER leftover** — G02 still drops `m2` off `0.63 m2`; optional Qwen zero-shot extract baseline
+1. **Optional NER leftover** — Qwen zero-shot extract baseline vs DistilBERT
 2. **Vision stub or VLM** — `read_plan` tool (even if stub returns JSON for now)
 3. **LangChain agent** — wire retrieve + extract + cite
 4. **CLI + README** — demo two questions end-to-end for interview

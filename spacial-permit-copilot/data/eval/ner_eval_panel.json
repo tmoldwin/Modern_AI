@@ -1,1044 +1,3633 @@
 {
-  "f1": 0.96875,
-  "precision": 0.96875,
-  "recall": 0.96875,
-  "tp": 31,
-  "fp": 1,
-  "fn": 1,
-  "n_correct": 11,
-  "n_partial": 1,
-  "n_wrong": 0,
-  "items": [
-    {
-      "id": "G01",
-      "question": "Does this unit's exit door meet the dwelling-unit exit clear-width rule?",
-      "reference_verdict": "fail",
-      "eval_sentence": "G01 : plan notes mention 700 mm .",
-      "tokens": [
-        "G01",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "700",
-        "mm",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "700 mm",
-          "label": "EGRESS_WIDTH",
-          "entity_id": "D1"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "700 mm",
-          "label": "EGRESS_WIDTH",
-          "start_word": 5
-        }
-      ],
-      "entity_tp": 1,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 8,
-      "token_total": 8
+  "heldout": {
+    "f1": 0.9752066115702479,
+    "precision": 0.9725274725274725,
+    "recall": 0.9779005524861878,
+    "tp": 177,
+    "fp": 5,
+    "fn": 4,
+    "n": 102,
+    "n_correct": 97,
+    "n_partial": 2,
+    "n_wrong": 3,
+    "per_label": {
+      "OCCUPANCY": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "EGRESS_WIDTH": {
+        "tp": 55,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.9482758620689655,
+        "recall": 1.0,
+        "f1": 0.9734513274336283
+      },
+      "FIRE_RATING": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "OCCUPANCY_LOAD": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "WINDOW": {
+        "tp": 16,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9411764705882353,
+        "recall": 0.9411764705882353,
+        "f1": 0.9411764705882353
+      },
+      "ROOM_TYPE": {
+        "tp": 78,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9873417721518988,
+        "recall": 1.0,
+        "f1": 0.9936305732484078
+      }
     },
-    {
-      "id": "G02",
-      "question": "Does the bedroom emergency-escape window meet the net clear area rule?",
-      "reference_verdict": "pass",
-      "eval_sentence": "G02 : plan notes mention 0.63 m2 , bedroom .",
-      "tokens": [
-        "G02",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "0.63",
-        "m2",
-        ",",
-        "bedroom",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-WINDOW",
-        "I-WINDOW",
-        "O",
-        "B-ROOM_TYPE",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-WINDOW",
-        "I-OCCUPANCY_LOAD",
-        "O",
-        "B-ROOM_TYPE",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "0.63 m2",
-          "label": "WINDOW",
-          "entity_id": "W1"
-        },
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "entity_id": "bedroom"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "0.63",
-          "label": "WINDOW",
-          "start_word": 5
-        },
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "start_word": 8
-        }
-      ],
-      "entity_tp": 1,
-      "entity_fp": 1,
-      "entity_fn": 1,
-      "entity_verdict": "PARTIAL",
-      "token_accuracy": 0.9,
-      "token_ok": 9,
-      "token_total": 10
+    "items": [
+      {
+        "id": "H001",
+        "text": "Clear width at the unit exit is 720 mm .",
+        "expected": [
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H002",
+        "text": "Door into the bedroom is 720 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H003",
+        "text": "Bathroom leaf is 720 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H004",
+        "text": "Opening from the hall toward the kitchen is 720 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H005",
+        "text": "Field measure recorded 720 mm at D1 .",
+        "expected": [
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "720 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H006",
+        "text": "Clear width at the unit exit is 760 mm .",
+        "expected": [
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H007",
+        "text": "Door into the bedroom is 760 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H008",
+        "text": "Bathroom leaf is 760 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H009",
+        "text": "Opening from the hall toward the kitchen is 760 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H010",
+        "text": "Field measure recorded 760 mm at D1 .",
+        "expected": [
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "760 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H011",
+        "text": "Clear width at the unit exit is 820 mm .",
+        "expected": [
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H012",
+        "text": "Door into the bedroom is 820 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H013",
+        "text": "Bathroom leaf is 820 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H014",
+        "text": "Opening from the hall toward the kitchen is 820 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H015",
+        "text": "Field measure recorded 820 mm at D1 .",
+        "expected": [
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "820 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H016",
+        "text": "Clear width at the unit exit is 830 mm .",
+        "expected": [
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H017",
+        "text": "Door into the bedroom is 830 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H018",
+        "text": "Bathroom leaf is 830 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H019",
+        "text": "Opening from the hall toward the kitchen is 830 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H020",
+        "text": "Field measure recorded 830 mm at D1 .",
+        "expected": [
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "830 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H021",
+        "text": "Clear width at the unit exit is 870 mm .",
+        "expected": [
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H022",
+        "text": "Door into the bedroom is 870 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H023",
+        "text": "Bathroom leaf is 870 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H024",
+        "text": "Opening from the hall toward the kitchen is 870 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H025",
+        "text": "Field measure recorded 870 mm at D1 .",
+        "expected": [
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "870 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H026",
+        "text": "Clear width at the unit exit is 920 mm .",
+        "expected": [
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H027",
+        "text": "Door into the bedroom is 920 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H028",
+        "text": "Bathroom leaf is 920 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H029",
+        "text": "Opening from the hall toward the kitchen is 920 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H030",
+        "text": "Field measure recorded 920 mm at D1 .",
+        "expected": [
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "920 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H031",
+        "text": "Clear width at the unit exit is 1050 mm .",
+        "expected": [
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H032",
+        "text": "Door into the bedroom is 1050 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H033",
+        "text": "Bathroom leaf is 1050 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H034",
+        "text": "Opening from the hall toward the kitchen is 1050 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H035",
+        "text": "Field measure recorded 1050 mm at D1 .",
+        "expected": [
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "1050 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H036",
+        "text": "Clear width at the unit exit is 1150 mm .",
+        "expected": [
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H037",
+        "text": "Door into the bedroom is 1150 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H038",
+        "text": "Bathroom leaf is 1150 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H039",
+        "text": "Opening from the hall toward the kitchen is 1150 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H040",
+        "text": "Field measure recorded 1150 mm at D1 .",
+        "expected": [
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "1150 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H041",
+        "text": "Clear width at the unit exit is 1250 mm .",
+        "expected": [
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H042",
+        "text": "Door into the bedroom is 1250 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H043",
+        "text": "Bathroom leaf is 1250 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H044",
+        "text": "Opening from the hall toward the kitchen is 1250 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H045",
+        "text": "Field measure recorded 1250 mm at D1 .",
+        "expected": [
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "1250 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H046",
+        "text": "Clear width at the unit exit is 1350 mm .",
+        "expected": [
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H047",
+        "text": "Door into the bedroom is 1350 mm in the clear .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H048",
+        "text": "Bathroom leaf is 1350 mm wide .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H049",
+        "text": "Opening from the hall toward the kitchen is 1350 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 6
+          },
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 8
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H050",
+        "text": "Field measure recorded 1350 mm at D1 .",
+        "expected": [
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "door"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "1350 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H051",
+        "text": "Escape sash area equals 0.55 m2 in the bedroom .",
+        "expected": [
+          {
+            "text": "0.55 m2",
+            "label": "WINDOW",
+            "entity_id": "W1"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "0.55 m2",
+            "label": "WINDOW",
+            "start_word": 4
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 8
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H052",
+        "text": "Escape sash area equals 0.58 m2 in the bedroom .",
+        "expected": [
+          {
+            "text": "0.58 m2",
+            "label": "WINDOW",
+            "entity_id": "W1"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "0.58 m2",
+            "label": "WINDOW",
+            "start_word": 4
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 8
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H053",
+        "text": "Escape sash area equals 0.70 m2 in the bedroom .",
+        "expected": [
+          {
+            "text": "0.70 m2",
+            "label": "WINDOW",
+            "entity_id": "W1"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "0.70 m2",
+            "label": "WINDOW",
+            "start_word": 4
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 8
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H054",
+        "text": "Escape sash area equals 0.82 m2 in the bedroom .",
+        "expected": [
+          {
+            "text": "0.82 m2",
+            "label": "WINDOW",
+            "entity_id": "W1"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "0.82 m2",
+            "label": "WINDOW",
+            "start_word": 4
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 8
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H055",
+        "text": "Escape sash area equals 1.05 m2 in the bedroom .",
+        "expected": [
+          {
+            "text": "1.05 m2",
+            "label": "WINDOW",
+            "entity_id": "W1"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "1.05",
+            "label": "WINDOW",
+            "start_word": 4
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 8
+          }
+        ],
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "verdict": "PARTIAL"
+      },
+      {
+        "id": "H056",
+        "text": "Bedroom sash listed as 1500 x 1100 mm .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "1500 x 1100 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "1500 x 1100 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H057",
+        "text": "Living daylight glass is 1500 x 1100 mm .",
+        "expected": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          },
+          {
+            "text": "1500 x 1100 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Living",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "1500 x 1100 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H058",
+        "text": "Bedroom sash listed as 850 x 650 mm .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "850 x 650 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "850 x 650 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H059",
+        "text": "Living daylight glass is 850 x 650 mm .",
+        "expected": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          },
+          {
+            "text": "850 x 650 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Living",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "850 x 650 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H060",
+        "text": "Bedroom sash listed as 2000 x 1300 mm .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "2000 x 1300 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "2000 x 1300 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H061",
+        "text": "Living daylight glass is 2000 x 1300 mm .",
+        "expected": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          },
+          {
+            "text": "2000 x 1300 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Living",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "daylight",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          },
+          {
+            "text": "2000 x 1300 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "verdict": "PARTIAL"
+      },
+      {
+        "id": "H062",
+        "text": "Bedroom sash listed as 750 x 800 mm .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "750 x 800 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "750 x 800 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H063",
+        "text": "Living daylight glass is 750 x 800 mm .",
+        "expected": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          },
+          {
+            "text": "750 x 800 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Living",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "750 x 800 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H064",
+        "text": "Bedroom sash listed as 1100 x 900 mm .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "1100 x 900 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "1100 x 900 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H065",
+        "text": "Living daylight glass is 1100 x 900 mm .",
+        "expected": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          },
+          {
+            "text": "1100 x 900 mm",
+            "label": "WINDOW",
+            "entity_id": "W"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Living",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "1100 x 900 mm",
+            "label": "WINDOW",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H066",
+        "text": "14.40 m2 of bedroom counts toward occupant load .",
+        "expected": [
+          {
+            "text": "14.40 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "14.40 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 0
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H067",
+        "text": "Inspector sheet : bedroom area 14.40 m2 .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "14.40 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "14.40 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H068",
+        "text": "20.00 m2 of living counts toward occupant load .",
+        "expected": [
+          {
+            "text": "20.00 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "living"
+          },
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "20.00 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 0
+          },
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H069",
+        "text": "Inspector sheet : living area 20.00 m2 .",
+        "expected": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          },
+          {
+            "text": "20.00 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "living"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "20.00 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H070",
+        "text": "10.80 m2 of kitchen counts toward occupant load .",
+        "expected": [
+          {
+            "text": "10.80 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "10.80 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 0
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H071",
+        "text": "Inspector sheet : kitchen area 10.80 m2 .",
+        "expected": [
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "10.80 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "kitchen"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "10.80 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H072",
+        "text": "2.80 m2 of hall counts toward occupant load .",
+        "expected": [
+          {
+            "text": "2.80 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "hall"
+          },
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "2.80 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 0
+          },
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H073",
+        "text": "Inspector sheet : hall area 2.80 m2 .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "2.80 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "2.80 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H074",
+        "text": "5.10 m2 of bathroom counts toward occupant load .",
+        "expected": [
+          {
+            "text": "5.10 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "5.10 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 0
+          },
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H075",
+        "text": "Inspector sheet : bathroom area 5.10 m2 .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "5.10 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "bathroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "5.10 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H076",
+        "text": "22.50 m2 of living counts toward occupant load .",
+        "expected": [
+          {
+            "text": "22.50 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "living"
+          },
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "22.50 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 0
+          },
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H077",
+        "text": "Inspector sheet : living area 22.50 m2 .",
+        "expected": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          },
+          {
+            "text": "22.50 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "living"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "start_word": 3
+          },
+          {
+            "text": "22.50 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 5
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H078",
+        "text": "Sheet states occupant load 3 persons .",
+        "expected": [
+          {
+            "text": "3 persons",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "unit"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "3 persons",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 4
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H079",
+        "text": "Sheet states occupant load 5 persons .",
+        "expected": [
+          {
+            "text": "5 persons",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "unit"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "5 persons",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 4
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H080",
+        "text": "Sheet states occupant load 7 persons .",
+        "expected": [
+          {
+            "text": "7 persons",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "unit"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "7 persons",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 4
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H081",
+        "text": "Sheet states occupant load 9 persons .",
+        "expected": [
+          {
+            "text": "9 persons",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "unit"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "9 persons",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 4
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H082",
+        "text": "Sheet states occupant load 12 persons .",
+        "expected": [
+          {
+            "text": "12 persons",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "unit"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "12 persons",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 4
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H083",
+        "text": "Sheet states occupant load 14 persons .",
+        "expected": [
+          {
+            "text": "14 persons",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "unit"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "14 persons",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 4
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H084",
+        "text": "Occupancy group R-2 on storey 4 .",
+        "expected": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "entity_id": "unit"
+          },
+          {
+            "text": "storey 4",
+            "label": "OCCUPANCY",
+            "entity_id": "unit"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "start_word": 2
+          },
+          {
+            "text": "storey 4",
+            "label": "OCCUPANCY",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H085",
+        "text": "Occupancy group R-2 on storey 5 .",
+        "expected": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "entity_id": "unit"
+          },
+          {
+            "text": "storey 5",
+            "label": "OCCUPANCY",
+            "entity_id": "unit"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "start_word": 2
+          },
+          {
+            "text": "storey 5",
+            "label": "OCCUPANCY",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H086",
+        "text": "Occupancy group R-2 on storey 6 .",
+        "expected": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "entity_id": "unit"
+          },
+          {
+            "text": "storey 6",
+            "label": "OCCUPANCY",
+            "entity_id": "unit"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "start_word": 2
+          },
+          {
+            "text": "storey 6",
+            "label": "OCCUPANCY",
+            "start_word": 4
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H087",
+        "text": "Fire-resistance period is 45 min .",
+        "expected": [
+          {
+            "text": "45 min",
+            "label": "FIRE_RATING",
+            "entity_id": "wall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "45 min",
+            "label": "FIRE_RATING",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H088",
+        "text": "Fire-resistance period is 120 min .",
+        "expected": [
+          {
+            "text": "120 min",
+            "label": "FIRE_RATING",
+            "entity_id": "wall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "120",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "verdict": "WRONG"
+      },
+      {
+        "id": "H089",
+        "text": "Fire-resistance period is 2 hour .",
+        "expected": [
+          {
+            "text": "2 hour",
+            "label": "FIRE_RATING",
+            "entity_id": "wall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "2",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "verdict": "WRONG"
+      },
+      {
+        "id": "H090",
+        "text": "Fire-resistance period is 15 min .",
+        "expected": [
+          {
+            "text": "15 min",
+            "label": "FIRE_RATING",
+            "entity_id": "wall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "15",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "verdict": "WRONG"
+      },
+      {
+        "id": "H091",
+        "text": "Bathroom window marked SIZE NOT NOTED on this sheet .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "SIZE NOT NOTED",
+            "label": "WINDOW",
+            "entity_id": "W3"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "Bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 0
+          },
+          {
+            "text": "SIZE NOT NOTED",
+            "label": "WINDOW",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H092",
+        "text": "Revision cloud : SIZE NOT NOTED at W3 .",
+        "expected": [
+          {
+            "text": "SIZE NOT NOTED",
+            "label": "WINDOW",
+            "entity_id": "W3"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "SIZE NOT NOTED",
+            "label": "WINDOW",
+            "start_word": 3
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H093",
+        "text": "Private hall measures 1.10 m between walls .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "1.10 m",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          },
+          {
+            "text": "1.10 m",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H094",
+        "text": "Private hall measures 1.25 m between walls .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "1.25 m",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          },
+          {
+            "text": "1.25 m",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H095",
+        "text": "Private hall measures 1.35 m between walls .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "1.35 m",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          },
+          {
+            "text": "1.35 m",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H096",
+        "text": "Private hall measures 1.60 m between walls .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "1.60 m",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          },
+          {
+            "text": "1.60 m",
+            "label": "EGRESS_WIDTH",
+            "start_word": 3
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H097",
+        "text": "The bedroom is labeled on the plan .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H098",
+        "text": "The living is labeled on the plan .",
+        "expected": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H099",
+        "text": "The kitchen is labeled on the plan .",
+        "expected": [
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H100",
+        "text": "The bathroom is labeled on the plan .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H101",
+        "text": "The hall is labeled on the plan .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 1
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "H102",
+        "text": "R-2 unit , storey 4 , occupant load 9 persons , hall 1.25 m .",
+        "expected": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "entity_id": "unit"
+          },
+          {
+            "text": "storey 4",
+            "label": "OCCUPANCY",
+            "entity_id": "unit"
+          },
+          {
+            "text": "9 persons",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "unit"
+          },
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "1.25 m",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "start_word": 0
+          },
+          {
+            "text": "storey 4",
+            "label": "OCCUPANCY",
+            "start_word": 3
+          },
+          {
+            "text": "9 persons",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 8
+          },
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 11
+          },
+          {
+            "text": "1.25 m",
+            "label": "EGRESS_WIDTH",
+            "start_word": 12
+          }
+        ],
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      }
+    ]
+  },
+  "fixture": {
+    "f1": 0.96875,
+    "precision": 0.96875,
+    "recall": 0.96875,
+    "tp": 31,
+    "fp": 1,
+    "fn": 1,
+    "n": 12,
+    "n_correct": 11,
+    "n_partial": 1,
+    "n_wrong": 0,
+    "per_label": {
+      "OCCUPANCY": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "EGRESS_WIDTH": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "FIRE_RATING": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "OCCUPANCY_LOAD": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "WINDOW": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "ROOM_TYPE": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
     },
-    {
-      "id": "G03",
-      "question": "Does the bedroom emergency-escape window meet the minimum clear width and height?",
-      "reference_verdict": "pass",
-      "eval_sentence": "G03 : plan notes mention 900 x 700 mm , bedroom .",
-      "tokens": [
-        "G03",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "900",
-        "x",
-        "700",
-        "mm",
-        ",",
-        "bedroom",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "O",
-        "B-ROOM_TYPE",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "O",
-        "B-ROOM_TYPE",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "900 x 700 mm",
-          "label": "WINDOW",
-          "entity_id": "W1"
-        },
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "entity_id": "bedroom"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "900 x 700 mm",
-          "label": "WINDOW",
-          "start_word": 5
-        },
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "start_word": 10
-        }
-      ],
-      "entity_tp": 2,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 12,
-      "token_total": 12
-    },
-    {
-      "id": "G04",
-      "question": "Does the living-room glazing meet the daylight rule?",
-      "reference_verdict": "pass",
-      "eval_sentence": "G04 : plan notes mention living , 19.68 m2 , 1800 x 1200 mm .",
-      "tokens": [
-        "G04",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "living",
-        ",",
-        "19.68",
-        "m2",
-        ",",
-        "1800",
-        "x",
-        "1200",
-        "mm",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O",
-        "B-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O",
-        "B-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "living",
-          "label": "ROOM_TYPE",
-          "entity_id": "living"
-        },
-        {
-          "text": "19.68 m2",
-          "label": "OCCUPANCY_LOAD",
-          "entity_id": "living"
-        },
-        {
-          "text": "1800 x 1200 mm",
-          "label": "WINDOW",
-          "entity_id": "W2"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "living",
-          "label": "ROOM_TYPE",
-          "start_word": 5
-        },
-        {
-          "text": "19.68 m2",
-          "label": "OCCUPANCY_LOAD",
-          "start_word": 7
-        },
-        {
-          "text": "1800 x 1200 mm",
-          "label": "WINDOW",
-          "start_word": 10
-        }
-      ],
-      "entity_tp": 3,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 15,
-      "token_total": 15
-    },
-    {
-      "id": "G05",
-      "question": "Is an emergency escape opening required in the bedroom, and is one provided?",
-      "reference_verdict": "pass",
-      "eval_sentence": "G05 : plan notes mention R-2 , bedroom , storey 2 .",
-      "tokens": [
-        "G05",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "R-2",
-        ",",
-        "bedroom",
-        ",",
-        "storey",
-        "2",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-OCCUPANCY",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY",
-        "I-OCCUPANCY",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-OCCUPANCY",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY",
-        "I-OCCUPANCY",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "R-2",
-          "label": "OCCUPANCY",
-          "entity_id": "unit_a"
-        },
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "entity_id": "bedroom"
-        },
-        {
-          "text": "storey 2",
-          "label": "OCCUPANCY",
-          "entity_id": "unit_a"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "R-2",
-          "label": "OCCUPANCY",
-          "start_word": 5
-        },
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "start_word": 7
-        },
-        {
-          "text": "storey 2",
-          "label": "OCCUPANCY",
-          "start_word": 9
-        }
-      ],
-      "entity_tp": 3,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 12,
-      "token_total": 12
-    },
-    {
-      "id": "G06",
-      "question": "Does the door from the hall into the bedroom meet the habitable-room door width rule?",
-      "reference_verdict": "pass",
-      "eval_sentence": "G06 : plan notes mention hall , bedroom , 800 mm .",
-      "tokens": [
-        "G06",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "hall",
-        ",",
-        "bedroom",
-        ",",
-        "800",
-        "mm",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "hall",
-          "label": "ROOM_TYPE",
-          "entity_id": "hall"
-        },
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "entity_id": "bedroom"
-        },
-        {
-          "text": "800 mm",
-          "label": "EGRESS_WIDTH",
-          "entity_id": "D2"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "hall",
-          "label": "ROOM_TYPE",
-          "start_word": 5
-        },
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "start_word": 7
-        },
-        {
-          "text": "800 mm",
-          "label": "EGRESS_WIDTH",
-          "start_word": 9
-        }
-      ],
-      "entity_tp": 3,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 12,
-      "token_total": 12
-    },
-    {
-      "id": "G07",
-      "question": "Does the bathroom door meet the bathroom door width rule?",
-      "reference_verdict": "pass",
-      "eval_sentence": "G07 : plan notes mention 700 mm , bathroom .",
-      "tokens": [
-        "G07",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "700",
-        "mm",
-        ",",
-        "bathroom",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O",
-        "B-ROOM_TYPE",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O",
-        "B-ROOM_TYPE",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "700 mm",
-          "label": "EGRESS_WIDTH",
-          "entity_id": "D3"
-        },
-        {
-          "text": "bathroom",
-          "label": "ROOM_TYPE",
-          "entity_id": "bathroom"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "700 mm",
-          "label": "EGRESS_WIDTH",
-          "start_word": 5
-        },
-        {
-          "text": "bathroom",
-          "label": "ROOM_TYPE",
-          "start_word": 8
-        }
-      ],
-      "entity_tp": 2,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 10,
-      "token_total": 10
-    },
-    {
-      "id": "G08",
-      "question": "Does the hall-to-kitchen cased opening meet the exit-access opening width rule?",
-      "reference_verdict": "pass",
-      "eval_sentence": "G08 : plan notes mention hall , kitchen , 900 mm .",
-      "tokens": [
-        "G08",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "hall",
-        ",",
-        "kitchen",
-        ",",
-        "900",
-        "mm",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "hall",
-          "label": "ROOM_TYPE",
-          "entity_id": "hall"
-        },
-        {
-          "text": "kitchen",
-          "label": "ROOM_TYPE",
-          "entity_id": "kitchen"
-        },
-        {
-          "text": "900 mm",
-          "label": "EGRESS_WIDTH",
-          "entity_id": "O1"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "hall",
-          "label": "ROOM_TYPE",
-          "start_word": 5
-        },
-        {
-          "text": "kitchen",
-          "label": "ROOM_TYPE",
-          "start_word": 7
-        },
-        {
-          "text": "900 mm",
-          "label": "EGRESS_WIDTH",
-          "start_word": 9
-        }
-      ],
-      "entity_tp": 3,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 12,
-      "token_total": 12
-    },
-    {
-      "id": "G09",
-      "question": "Does the private hall meet the dwelling-unit hall width rule?",
-      "reference_verdict": "pass",
-      "eval_sentence": "G09 : plan notes mention hall , 1.40 m .",
-      "tokens": [
-        "G09",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "hall",
-        ",",
-        "1.40",
-        "m",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-EGRESS_WIDTH",
-        "I-EGRESS_WIDTH",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "hall",
-          "label": "ROOM_TYPE",
-          "entity_id": "hall"
-        },
-        {
-          "text": "1.40 m",
-          "label": "EGRESS_WIDTH",
-          "entity_id": "hall"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "hall",
-          "label": "ROOM_TYPE",
-          "start_word": 5
-        },
-        {
-          "text": "1.40 m",
-          "label": "EGRESS_WIDTH",
-          "start_word": 7
-        }
-      ],
-      "entity_tp": 2,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 10,
-      "token_total": 10
-    },
-    {
-      "id": "G10",
-      "question": "What is the occupant load of this dwelling unit?",
-      "reference_verdict": "6 persons",
-      "eval_sentence": "G10 : plan notes mention bedroom , 13.12 m2 , living , 19.68 m2 , kitchen , 11.52 m2 , hall , 3.36 m2 .",
-      "tokens": [
-        "G10",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "bedroom",
-        ",",
-        "13.12",
-        "m2",
-        ",",
-        "living",
-        ",",
-        "19.68",
-        "m2",
-        ",",
-        "kitchen",
-        ",",
-        "11.52",
-        "m2",
-        ",",
-        "hall",
-        ",",
-        "3.36",
-        "m2",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "entity_id": "bedroom"
-        },
-        {
-          "text": "13.12 m2",
-          "label": "OCCUPANCY_LOAD",
-          "entity_id": "bedroom"
-        },
-        {
-          "text": "living",
-          "label": "ROOM_TYPE",
-          "entity_id": "living"
-        },
-        {
-          "text": "19.68 m2",
-          "label": "OCCUPANCY_LOAD",
-          "entity_id": "living"
-        },
-        {
-          "text": "kitchen",
-          "label": "ROOM_TYPE",
-          "entity_id": "kitchen"
-        },
-        {
-          "text": "11.52 m2",
-          "label": "OCCUPANCY_LOAD",
-          "entity_id": "kitchen"
-        },
-        {
-          "text": "hall",
-          "label": "ROOM_TYPE",
-          "entity_id": "hall"
-        },
-        {
-          "text": "3.36 m2",
-          "label": "OCCUPANCY_LOAD",
-          "entity_id": "hall"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "bedroom",
-          "label": "ROOM_TYPE",
-          "start_word": 5
-        },
-        {
-          "text": "13.12 m2",
-          "label": "OCCUPANCY_LOAD",
-          "start_word": 7
-        },
-        {
-          "text": "living",
-          "label": "ROOM_TYPE",
-          "start_word": 10
-        },
-        {
-          "text": "19.68 m2",
-          "label": "OCCUPANCY_LOAD",
-          "start_word": 12
-        },
-        {
-          "text": "kitchen",
-          "label": "ROOM_TYPE",
-          "start_word": 15
-        },
-        {
-          "text": "11.52 m2",
-          "label": "OCCUPANCY_LOAD",
-          "start_word": 17
-        },
-        {
-          "text": "hall",
-          "label": "ROOM_TYPE",
-          "start_word": 20
-        },
-        {
-          "text": "3.36 m2",
-          "label": "OCCUPANCY_LOAD",
-          "start_word": 22
-        }
-      ],
-      "entity_tp": 8,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 25,
-      "token_total": 25
-    },
-    {
-      "id": "G11",
-      "question": "Is a second unit exit required?",
-      "reference_verdict": "pass",
-      "eval_sentence": "G11 : plan notes mention 6 persons .",
-      "tokens": [
-        "G11",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "6",
-        "persons",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-OCCUPANCY_LOAD",
-        "I-OCCUPANCY_LOAD",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "6 persons",
-          "label": "OCCUPANCY_LOAD",
-          "entity_id": "unit_a"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "6 persons",
-          "label": "OCCUPANCY_LOAD",
-          "start_word": 5
-        }
-      ],
-      "entity_tp": 1,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 8,
-      "token_total": 8
-    },
-    {
-      "id": "G12",
-      "question": "Does the bathroom meet the ventilation rule?",
-      "reference_verdict": "undetermined",
-      "eval_sentence": "G12 : plan notes mention bathroom , SIZE NOT NOTED .",
-      "tokens": [
-        "G12",
-        ":",
-        "plan",
-        "notes",
-        "mention",
-        "bathroom",
-        ",",
-        "SIZE",
-        "NOT",
-        "NOTED",
-        "."
-      ],
-      "expected_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "O"
-      ],
-      "predicted_tags": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O",
-        "B-ROOM_TYPE",
-        "O",
-        "B-WINDOW",
-        "I-WINDOW",
-        "I-WINDOW",
-        "O"
-      ],
-      "expected_entities": [
-        {
-          "text": "bathroom",
-          "label": "ROOM_TYPE",
-          "entity_id": "bathroom"
-        },
-        {
-          "text": "SIZE NOT NOTED",
-          "label": "WINDOW",
-          "entity_id": "W3"
-        }
-      ],
-      "predicted_entities": [
-        {
-          "text": "bathroom",
-          "label": "ROOM_TYPE",
-          "start_word": 5
-        },
-        {
-          "text": "SIZE NOT NOTED",
-          "label": "WINDOW",
-          "start_word": 7
-        }
-      ],
-      "entity_tp": 2,
-      "entity_fp": 0,
-      "entity_fn": 0,
-      "entity_verdict": "CORRECT",
-      "token_accuracy": 1.0,
-      "token_ok": 11,
-      "token_total": 11
-    }
-  ]
+    "items": [
+      {
+        "id": "G01",
+        "text": "G01 : plan notes mention 700 mm .",
+        "expected": [
+          {
+            "text": "700 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "D1"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "700 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G02",
+        "text": "G02 : plan notes mention 0.63 m2 , bedroom .",
+        "expected": [
+          {
+            "text": "0.63 m2",
+            "label": "WINDOW",
+            "entity_id": "W1"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "0.63",
+            "label": "WINDOW",
+            "start_word": 5
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 8
+          }
+        ],
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "verdict": "PARTIAL"
+      },
+      {
+        "id": "G03",
+        "text": "G03 : plan notes mention 900 x 700 mm , bedroom .",
+        "expected": [
+          {
+            "text": "900 x 700 mm",
+            "label": "WINDOW",
+            "entity_id": "W1"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "900 x 700 mm",
+            "label": "WINDOW",
+            "start_word": 5
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 10
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G04",
+        "text": "G04 : plan notes mention living , 19.68 m2 , 1800 x 1200 mm .",
+        "expected": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          },
+          {
+            "text": "19.68 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "living"
+          },
+          {
+            "text": "1800 x 1200 mm",
+            "label": "WINDOW",
+            "entity_id": "W2"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "start_word": 5
+          },
+          {
+            "text": "19.68 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 7
+          },
+          {
+            "text": "1800 x 1200 mm",
+            "label": "WINDOW",
+            "start_word": 10
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G05",
+        "text": "G05 : plan notes mention R-2 , bedroom , storey 2 .",
+        "expected": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "entity_id": "unit_a"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "storey 2",
+            "label": "OCCUPANCY",
+            "entity_id": "unit_a"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "R-2",
+            "label": "OCCUPANCY",
+            "start_word": 5
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 7
+          },
+          {
+            "text": "storey 2",
+            "label": "OCCUPANCY",
+            "start_word": 9
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G06",
+        "text": "G06 : plan notes mention hall , bedroom , 800 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "800 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "D2"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 5
+          },
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 7
+          },
+          {
+            "text": "800 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 9
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G07",
+        "text": "G07 : plan notes mention 700 mm , bathroom .",
+        "expected": [
+          {
+            "text": "700 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "D3"
+          },
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "700 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 5
+          },
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 8
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G08",
+        "text": "G08 : plan notes mention hall , kitchen , 900 mm .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "900 mm",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "O1"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 5
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 7
+          },
+          {
+            "text": "900 mm",
+            "label": "EGRESS_WIDTH",
+            "start_word": 9
+          }
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G09",
+        "text": "G09 : plan notes mention hall , 1.40 m .",
+        "expected": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "1.40 m",
+            "label": "EGRESS_WIDTH",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 5
+          },
+          {
+            "text": "1.40 m",
+            "label": "EGRESS_WIDTH",
+            "start_word": 7
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G10",
+        "text": "G10 : plan notes mention bedroom , 13.12 m2 , living , 19.68 m2 , kitchen , 11.52 m2 , hall , 3.36 m2 .",
+        "expected": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "13.12 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "bedroom"
+          },
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "entity_id": "living"
+          },
+          {
+            "text": "19.68 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "living"
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "11.52 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "kitchen"
+          },
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "entity_id": "hall"
+          },
+          {
+            "text": "3.36 m2",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "hall"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bedroom",
+            "label": "ROOM_TYPE",
+            "start_word": 5
+          },
+          {
+            "text": "13.12 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 7
+          },
+          {
+            "text": "living",
+            "label": "ROOM_TYPE",
+            "start_word": 10
+          },
+          {
+            "text": "19.68 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 12
+          },
+          {
+            "text": "kitchen",
+            "label": "ROOM_TYPE",
+            "start_word": 15
+          },
+          {
+            "text": "11.52 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 17
+          },
+          {
+            "text": "hall",
+            "label": "ROOM_TYPE",
+            "start_word": 20
+          },
+          {
+            "text": "3.36 m2",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 22
+          }
+        ],
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G11",
+        "text": "G11 : plan notes mention 6 persons .",
+        "expected": [
+          {
+            "text": "6 persons",
+            "label": "OCCUPANCY_LOAD",
+            "entity_id": "unit_a"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "6 persons",
+            "label": "OCCUPANCY_LOAD",
+            "start_word": 5
+          }
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      },
+      {
+        "id": "G12",
+        "text": "G12 : plan notes mention bathroom , SIZE NOT NOTED .",
+        "expected": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "entity_id": "bathroom"
+          },
+          {
+            "text": "SIZE NOT NOTED",
+            "label": "WINDOW",
+            "entity_id": "W3"
+          }
+        ],
+        "predicted": [
+          {
+            "text": "bathroom",
+            "label": "ROOM_TYPE",
+            "start_word": 5
+          },
+          {
+            "text": "SIZE NOT NOTED",
+            "label": "WINDOW",
+            "start_word": 7
+          }
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "verdict": "CORRECT"
+      }
+    ]
+  }
 }
