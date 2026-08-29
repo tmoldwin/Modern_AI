@@ -1,0 +1,377 @@
+{
+  "f1": 0.2553191489361702,
+  "precision": 0.20689655172413793,
+  "recall": 0.3333333333333333,
+  "tp": 6,
+  "fp": 23,
+  "fn": 12,
+  "items": [
+    {
+      "id": "G01",
+      "text": "G01 : plan notes mention 700 mm . Question context : Does this unit's exit door meet the dwelling-unit exit clear-width rule ?",
+      "gold": [
+        {
+          "text": "700 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "D1"
+        }
+      ],
+      "pred": [
+        {
+          "text": "700",
+          "label": "EGRESS_WIDTH",
+          "start_word": 5
+        }
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 1
+    },
+    {
+      "id": "G02",
+      "text": "G02 : plan notes mention 0.63 m2 , bedroom . Question context : Does the bedroom emergency-escape window meet the net clear area rule ?",
+      "gold": [
+        {
+          "text": "0.63 m2",
+          "label": "WINDOW",
+          "entity_id": "W1"
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        }
+      ],
+      "pred": [
+        {
+          "text": "0.63 m2",
+          "label": "WINDOW",
+          "start_word": 5
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 8
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 15
+        }
+      ],
+      "tp": 2,
+      "fp": 1,
+      "fn": 0
+    },
+    {
+      "id": "G03",
+      "text": "G03 : plan notes mention 900 x 700 mm . Question context : Does the bedroom emergency-escape window meet the minimum clear width and height ?",
+      "gold": [
+        {
+          "text": "900  x  700 mm",
+          "label": "WINDOW",
+          "entity_id": "W1"
+        }
+      ],
+      "pred": [
+        {
+          "text": "900 x 700 mm",
+          "label": "WINDOW",
+          "start_word": 5
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 15
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0
+    },
+    {
+      "id": "G04",
+      "text": "G04 : plan notes mention 19.68 m2 , 1800 x 1200 mm . Question context : Does the living-room glazing meet the daylight rule ?",
+      "gold": [
+        {
+          "text": "19.68 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "living"
+        },
+        {
+          "text": "1800  x  1200 mm",
+          "label": "WINDOW",
+          "entity_id": "W2"
+        }
+      ],
+      "pred": [
+        {
+          "text": "19.68 m2",
+          "label": "WINDOW",
+          "start_word": 5
+        },
+        {
+          "text": "1800 x 1200 mm",
+          "label": "WINDOW",
+          "start_word": 8
+        },
+        {
+          "text": "living-room",
+          "label": "ROOM_TYPE",
+          "start_word": 18
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 1
+    },
+    {
+      "id": "G05",
+      "text": "G05 : plan notes mention bedroom , storey 2 . Question context : Is an emergency escape opening required in the bedroom , and is one provided ?",
+      "gold": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "storey 2",
+          "label": "OCCUPANCY",
+          "entity_id": "unit_a"
+        }
+      ],
+      "pred": [
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 5
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 21
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 1
+    },
+    {
+      "id": "G06",
+      "text": "G06 : plan notes mention 800 mm . Question context : Does the door from the hall into the bedroom meet the habitable-room door width rule ?",
+      "gold": [
+        {
+          "text": "800 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "D2"
+        }
+      ],
+      "pred": [
+        {
+          "text": "800",
+          "label": "EGRESS_WIDTH",
+          "start_word": 5
+        },
+        {
+          "text": "bedroom",
+          "label": "ROOM_TYPE",
+          "start_word": 19
+        }
+      ],
+      "tp": 0,
+      "fp": 2,
+      "fn": 1
+    },
+    {
+      "id": "G07",
+      "text": "G07 : plan notes mention 700 mm . Question context : Does the bathroom door meet the bathroom door width rule ?",
+      "gold": [
+        {
+          "text": "700 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "D3"
+        }
+      ],
+      "pred": [
+        {
+          "text": "700",
+          "label": "EGRESS_WIDTH",
+          "start_word": 5
+        },
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "start_word": 13
+        },
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "start_word": 17
+        }
+      ],
+      "tp": 0,
+      "fp": 3,
+      "fn": 1
+    },
+    {
+      "id": "G08",
+      "text": "G08 : plan notes mention 900 mm . Question context : Does the hall-to-kitchen cased opening meet the exit-access opening width rule ?",
+      "gold": [
+        {
+          "text": "900 mm",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "O1"
+        }
+      ],
+      "pred": [
+        {
+          "text": "900",
+          "label": "EGRESS_WIDTH",
+          "start_word": 5
+        },
+        {
+          "text": "hall-to-kitchen",
+          "label": "ROOM_TYPE",
+          "start_word": 13
+        }
+      ],
+      "tp": 0,
+      "fp": 2,
+      "fn": 1
+    },
+    {
+      "id": "G09",
+      "text": "G09 : plan notes mention 1.40 m . Question context : Does the private hall meet the dwelling-unit hall width rule ?",
+      "gold": [
+        {
+          "text": "1.40 m",
+          "label": "EGRESS_WIDTH",
+          "entity_id": "hall"
+        }
+      ],
+      "pred": [
+        {
+          "text": "1.40 m",
+          "label": "EGRESS_WIDTH",
+          "start_word": 5
+        },
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "start_word": 14
+        },
+        {
+          "text": "dwelling-unit",
+          "label": "ROOM_TYPE",
+          "start_word": 17
+        },
+        {
+          "text": "hall",
+          "label": "ROOM_TYPE",
+          "start_word": 18
+        }
+      ],
+      "tp": 1,
+      "fp": 3,
+      "fn": 0
+    },
+    {
+      "id": "G10",
+      "text": "G10 : plan notes mention 13.12 m2 , 19.68 m2 , 11.52 m2 , 3.36 m2 . Question context : What is the occupant load of this dwelling unit ?",
+      "gold": [
+        {
+          "text": "13.12 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "bedroom"
+        },
+        {
+          "text": "19.68 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "living"
+        },
+        {
+          "text": "11.52 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "kitchen"
+        },
+        {
+          "text": "3.36 m2",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "hall"
+        }
+      ],
+      "pred": [
+        {
+          "text": "13.12 m2",
+          "label": "WINDOW",
+          "start_word": 5
+        },
+        {
+          "text": "19.68 m2",
+          "label": "WINDOW",
+          "start_word": 8
+        },
+        {
+          "text": "11.52 m2",
+          "label": "WINDOW",
+          "start_word": 11
+        },
+        {
+          "text": "3.36",
+          "label": "OCCUPANCY_LOAD",
+          "start_word": 14
+        }
+      ],
+      "tp": 0,
+      "fp": 4,
+      "fn": 4
+    },
+    {
+      "id": "G11",
+      "text": "G11 : plan notes mention 6 persons . Question context : Is a second unit exit required ?",
+      "gold": [
+        {
+          "text": "6 persons",
+          "label": "OCCUPANCY_LOAD",
+          "entity_id": "unit_a"
+        }
+      ],
+      "pred": [
+        {
+          "text": "6",
+          "label": "EGRESS_WIDTH",
+          "start_word": 5
+        }
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 1
+    },
+    {
+      "id": "G12",
+      "text": "G12 : plan notes mention SIZE NOT NOTED . Question context : Does the bathroom meet the ventilation rule ?",
+      "gold": [
+        {
+          "text": "SIZE NOT NOTED",
+          "label": "WINDOW",
+          "entity_id": "W3"
+        }
+      ],
+      "pred": [
+        {
+          "text": "bathroom",
+          "label": "ROOM_TYPE",
+          "start_word": 14
+        },
+        {
+          "text": "ventilation",
+          "label": "ROOM_TYPE",
+          "start_word": 17
+        }
+      ],
+      "tp": 0,
+      "fp": 2,
+      "fn": 1
+    }
+  ]
+}
