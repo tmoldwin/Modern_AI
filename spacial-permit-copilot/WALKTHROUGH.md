@@ -10,7 +10,7 @@ An architect uploads a **floor plan** and asks: *“Does this unit’s exit door
 
 The full product (from `PLAN.md`) should:
 
-1. **Read the drawing** — vision (not built yet)
+1. **Read the drawing** — vision (Qwen2.5-VL-3B, 20/22 on Unit A)
 2. **Extract facts** — NER on text (Block 2 — started)
 3. **Find relevant code** — RAG retrieval (Block 1 — done)
 4. **Answer with citations** — LLM + agent (Block 1 generate done; agent not yet)
@@ -222,15 +222,29 @@ Not the same as **AUC** (which scores ranking across thresholds). F1 is “fill-
 
 ---
 
-## Block 3 — Vision (not started)
+## Block 3 — Vision (Qwen2.5-VL-3B)
 
-| Planned | Status |
+| Piece | Status |
 | --- | --- |
-| `src/vision/` VLM reads PNG | **Missing** |
+| `src/vision/read_plan.py` — VLM reads PNG | **Done** (local, GPU) |
+| `src/eval/vision_eval.py` — score vs `unit_a_facts.json` | **Done** |
 | Agent tools (`read_plan`, …) | **Missing** |
-| Stub: use `unit_a_facts.json` | **What we do today** |
 
-The vision problem is: **PNG → same JSON as `unit_a_facts.json`**. NER never sees the image; it sees text **about** the plan.
+Model: `Qwen/Qwen2.5-VL-3B-Instruct` on RTX 5060 (~90s per read). If the shell has `CUDA_VISIBLE_DEVICES=-1`, the GPU is hidden — run `Remove-Item Env:CUDA_VISIBLE_DEVICES` first.
+
+**Unit A score:** **20/22** fields match (91%) — see `data/eval/vision_results.md`.
+
+Got right: occupancy, storey, bedroom/living/kitchen areas, all four openings (D1–D3, O1), W1/W2 sizes, W3 marked missing.
+
+Misses: bathroom area (model used id `bath` and wrote `4.80 * 2.40` instead of `4.32`), hall area (null — not labeled on drawing).
+
+```powershell
+Remove-Item Env:CUDA_VISIBLE_DEVICES -ErrorAction SilentlyContinue
+$env:HF_HUB_DISABLE_SYMLINKS='1'
+python spacial-permit-copilot\src\vision\read_plan.py
+python spacial-permit-copilot\src\eval\vision_eval.py
+python spacial-permit-copilot\src\eval\vision_eval.py --from-raw   # re-score cached output
+```
 
 ---
 
@@ -241,7 +255,7 @@ The vision problem is: **PNG → same JSON as `unit_a_facts.json`**. NER never s
 | Retrieval (MiniLM) | recall@3 | **12/12** |
 | Generate (Qwen 3B + RAG) | verdict vs reference answers | **12/12** |
 | NER (DistilBERT) | held-out entity F1 | **0.97** (n=102) |
-| Vision | — | not built |
+| Vision (Qwen2.5-VL-3B) | Unit A field match | **20/22** (91%) |
 | Agent / CLI | — | not built |
 
 ---
@@ -258,6 +272,10 @@ python spacial-permit-copilot\src\finetune\train_ner.py
 python spacial-permit-copilot\src\eval\ner_train_panel.py
 python spacial-permit-copilot\src\eval\ner_f1.py
 python spacial-permit-copilot\src\eval\ner_panel.py
+
+# Vision
+python spacial-permit-copilot\src\vision\read_plan.py
+python spacial-permit-copilot\src\eval\vision_eval.py
 
 # Local chat (GPU if available)
 python spacial-permit-copilot\src\rag\chat_web.py
@@ -278,13 +296,12 @@ Config: `spacial-permit-copilot/.env` — `REVIEWER=local`, `LOCAL_MODEL=Qwen/Qw
 | LLM answers | `data/eval/review_results.md` |
 | NER fine-tune curves | `data/eval/ner_train_panel.md` |
 | NER mistakes | `data/eval/ner_f1_results.md` |
+| Vision read vs reference | `data/eval/vision_results.md` |
 | Architecture plan | `PLAN.md` |
 
 ---
 
 ## What's next (in order)
 
-1. **Optional NER leftover** — Qwen zero-shot extract baseline vs DistilBERT
-2. **Vision stub or VLM** — `read_plan` tool (even if stub returns JSON for now)
-3. **LangChain agent** — wire retrieve + extract + cite
-4. **CLI + README** — demo two questions end-to-end for interview
+1. **LangChain agent** — wire retrieve + read_plan + extract + cite
+2. **CLI + README** — demo two questions end-to-end for interview

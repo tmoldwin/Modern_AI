@@ -1,0 +1,348 @@
+{
+  "score": 0.9090909090909091,
+  "n_ok": 20,
+  "n": 22,
+  "reference": {
+    "unit_id": "unit_a",
+    "title": "Unit A \u2014 1-bedroom dwelling",
+    "jurisdiction_flavor": "Tel Aviv / IBC-style (synthetic; not a real code)",
+    "occupancy_group": "R-2",
+    "storey_above_grade": 2,
+    "drawing_units": "mm",
+    "scale": "1:50",
+    "overall_size_m": {
+      "x": 8.0,
+      "y": 6.5
+    },
+    "rooms": [
+      {
+        "id": "bedroom",
+        "type": "bedroom",
+        "width_m": 3.2,
+        "depth_m": 4.1,
+        "area_m2": 13.12
+      },
+      {
+        "id": "living",
+        "type": "living",
+        "width_m": 4.8,
+        "depth_m": 4.1,
+        "area_m2": 19.68
+      },
+      {
+        "id": "kitchen",
+        "type": "kitchen",
+        "width_m": 4.8,
+        "depth_m": 2.4,
+        "area_m2": 11.52
+      },
+      {
+        "id": "bathroom",
+        "type": "bathroom",
+        "width_m": 1.8,
+        "depth_m": 2.4,
+        "area_m2": 4.32
+      },
+      {
+        "id": "hall",
+        "type": "hall",
+        "width_m": 1.4,
+        "depth_m": 2.4,
+        "area_m2": 3.36
+      }
+    ],
+    "doors": [
+      {
+        "id": "D1",
+        "from": "hall",
+        "to": "public_corridor",
+        "clear_width_mm": 700,
+        "role": "unit_exit"
+      },
+      {
+        "id": "D2",
+        "from": "hall",
+        "to": "bedroom",
+        "clear_width_mm": 800,
+        "role": "interior"
+      },
+      {
+        "id": "D3",
+        "from": "hall",
+        "to": "bathroom",
+        "clear_width_mm": 700,
+        "role": "interior"
+      },
+      {
+        "id": "O1",
+        "from": "hall",
+        "to": "kitchen",
+        "clear_width_mm": 900,
+        "role": "cased_opening"
+      }
+    ],
+    "windows": [
+      {
+        "id": "W1",
+        "room": "bedroom",
+        "width_mm": 900,
+        "height_mm": 700,
+        "sill_height_mm": 900,
+        "clear_opening_m2": 0.63,
+        "operable": true,
+        "noted_on_drawing": true,
+        "role": "emergency_escape"
+      },
+      {
+        "id": "W2",
+        "room": "living",
+        "width_mm": 1800,
+        "height_mm": 1200,
+        "sill_height_mm": 900,
+        "clear_opening_m2": 2.16,
+        "operable": true,
+        "noted_on_drawing": true,
+        "role": "daylight"
+      },
+      {
+        "id": "W3",
+        "room": "bathroom",
+        "width_mm": null,
+        "height_mm": null,
+        "sill_height_mm": null,
+        "clear_opening_m2": null,
+        "operable": null,
+        "noted_on_drawing": false,
+        "role": "bathroom_ventilation"
+      }
+    ],
+    "missing_measurements": [
+      {
+        "id": "W3",
+        "what": "bathroom window clear opening (width \u00d7 height)",
+        "why": "cannot decide bathroom exhaust / ventilation compliance"
+      }
+    ]
+  },
+  "predicted": {
+    "unit_id": "unit_a",
+    "occupancy_group": "R-2",
+    "storey_above_grade": 2,
+    "rooms": [
+      {
+        "id": "bedroom",
+        "type": "bedroom",
+        "area_m2": 13.12
+      },
+      {
+        "id": "living",
+        "type": "living",
+        "area_m2": 19.68
+      },
+      {
+        "id": "kitchen",
+        "type": "kitchen",
+        "area_m2": 11.52
+      },
+      {
+        "id": "hall",
+        "type": "hallway",
+        "area_m2": null
+      },
+      {
+        "id": "bath",
+        "type": "bathroom",
+        "area_m2": 11.52
+      }
+    ],
+    "doors": [
+      {
+        "id": "D1",
+        "clear_width_mm": 700,
+        "role": "unit_exit"
+      },
+      {
+        "id": "D2",
+        "clear_width_mm": 800,
+        "role": "interior"
+      },
+      {
+        "id": "D3",
+        "clear_width_mm": 700,
+        "role": "interior"
+      },
+      {
+        "id": "O1",
+        "clear_width_mm": 900,
+        "role": "cased_opening"
+      }
+    ],
+    "windows": [
+      {
+        "id": "W1",
+        "room": "bedroom",
+        "width_mm": 900,
+        "height_mm": 700,
+        "clear_opening_m2": 0.63,
+        "noted_on_drawing": true
+      },
+      {
+        "id": "W2",
+        "room": "living",
+        "width_mm": 1800,
+        "height_mm": 1200,
+        "clear_opening_m2": 2.16,
+        "noted_on_drawing": true
+      },
+      {
+        "id": "W3",
+        "room": "bathroom",
+        "width_mm": null,
+        "height_mm": null,
+        "clear_opening_m2": null,
+        "noted_on_drawing": false
+      }
+    ],
+    "missing_measurements": [
+      {
+        "id": "W3",
+        "what": "",
+        "why": ""
+      }
+    ]
+  },
+  "rows": [
+    {
+      "field": "occupancy_group",
+      "expected": "R-2",
+      "predicted": "R-2",
+      "ok": true
+    },
+    {
+      "field": "storey_above_grade",
+      "expected": 2,
+      "predicted": 2,
+      "ok": true
+    },
+    {
+      "field": "room.bedroom.area_m2",
+      "expected": 13.12,
+      "predicted": 13.12,
+      "ok": true
+    },
+    {
+      "field": "room.living.area_m2",
+      "expected": 19.68,
+      "predicted": 19.68,
+      "ok": true
+    },
+    {
+      "field": "room.kitchen.area_m2",
+      "expected": 11.52,
+      "predicted": 11.52,
+      "ok": true
+    },
+    {
+      "field": "room.bathroom.area_m2",
+      "expected": 4.32,
+      "predicted": null,
+      "ok": false
+    },
+    {
+      "field": "room.hall.area_m2",
+      "expected": 3.36,
+      "predicted": null,
+      "ok": false
+    },
+    {
+      "field": "door.D1.clear_width_mm",
+      "expected": 700,
+      "predicted": 700,
+      "ok": true
+    },
+    {
+      "field": "door.D2.clear_width_mm",
+      "expected": 800,
+      "predicted": 800,
+      "ok": true
+    },
+    {
+      "field": "door.D3.clear_width_mm",
+      "expected": 700,
+      "predicted": 700,
+      "ok": true
+    },
+    {
+      "field": "door.O1.clear_width_mm",
+      "expected": 900,
+      "predicted": 900,
+      "ok": true
+    },
+    {
+      "field": "window.W1.width_mm",
+      "expected": 900,
+      "predicted": 900,
+      "ok": true
+    },
+    {
+      "field": "window.W1.height_mm",
+      "expected": 700,
+      "predicted": 700,
+      "ok": true
+    },
+    {
+      "field": "window.W1.clear_opening_m2",
+      "expected": 0.63,
+      "predicted": 0.63,
+      "ok": true
+    },
+    {
+      "field": "window.W1.noted_on_drawing",
+      "expected": true,
+      "predicted": true,
+      "ok": true
+    },
+    {
+      "field": "window.W2.width_mm",
+      "expected": 1800,
+      "predicted": 1800,
+      "ok": true
+    },
+    {
+      "field": "window.W2.height_mm",
+      "expected": 1200,
+      "predicted": 1200,
+      "ok": true
+    },
+    {
+      "field": "window.W2.clear_opening_m2",
+      "expected": 2.16,
+      "predicted": 2.16,
+      "ok": true
+    },
+    {
+      "field": "window.W2.noted_on_drawing",
+      "expected": true,
+      "predicted": true,
+      "ok": true
+    },
+    {
+      "field": "window.W3.width_mm",
+      "expected": null,
+      "predicted": null,
+      "ok": true
+    },
+    {
+      "field": "window.W3.height_mm",
+      "expected": null,
+      "predicted": null,
+      "ok": true
+    },
+    {
+      "field": "window.W3.noted_on_drawing",
+      "expected": false,
+      "predicted": false,
+      "ok": true
+    }
+  ]
+}
