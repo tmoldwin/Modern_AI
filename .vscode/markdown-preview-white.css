@@ -1,0 +1,38 @@
+/* White markdown preview — workspace copy (user settings must use HTTPS for global). */
+html,
+body,
+body.vscode-body,
+.vscode-body {
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+}
+
+pre,
+code,
+.hljs {
+  background: #f5f5f5 !important;
+  color: #1a1a1a !important;
+}
+
+blockquote {
+  background: #f7f7f7 !important;
+  border-left-color: #ccc !important;
+  color: #333 !important;
+}
+
+a {
+  color: #0563c1 !important;
+}
+
+table th {
+  background: #f0f0f0 !important;
+}
+
+table th,
+table td {
+  border-color: #ddd !important;
+}
+
+hr {
+  border-color: #ddd !important;
+}

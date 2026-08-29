@@ -1,0 +1,6 @@
+{
+  "markdown.styles": [
+    ".vscode/markdown-preview-white.css"
+  ],
+  "markdown.preview.darkTheme": false
+}
